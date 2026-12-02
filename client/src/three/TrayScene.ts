@@ -1034,8 +1034,10 @@ export class TrayScene {
    * Si l'appareil tient moins de ~45 images/s pendant une animation, on baisse la résolution
    * interne par paliers (jamais sous 0,6× l'écran). Les dés restent nets, le mouvement fluide.
    */
+  /** Résolution fixe (studio vidéo : l'horloge y est virtuelle, la mesure d'images/s n'a pas de sens). */
+  fixedResolution = false;
   private adaptResolution(dt: number) {
-    if (dt <= 0 || dt > 0.5) return; // onglet en arrière-plan, etc.
+    if (this.fixedResolution || dt <= 0 || dt > 0.5) return; // onglet en arrière-plan, etc.
     this.perf.frames++;
     this.perf.time += dt;
     if (this.perf.frames < 40) return;

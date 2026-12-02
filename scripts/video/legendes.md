@@ -1,0 +1,25 @@
+# Légendes des vidéos 421online (à coller avec chaque vidéo)
+
+## 421online-421.mp4 — « Le 4-2-1 en 3 lancers »
+Le 4-2-1 en trois lancers… pari tenu 🎲🔥
+Tu l'as déjà sorti, toi ? Dis-le en commentaire 👇
+Joue gratuitement, sans inscription : 421online.com (lien en bio)
+#421 #jeudedés #dés #apéro #jeuxdebar #bistrot #jeuenligne #jeugratuit
+
+## 421online-trois-as.mp4 — « Trois as d'un coup »
+Trois as. D'un coup. 😱 Le coup le plus fou du 421.
+Tu y aurais cru ?
+Rejoue-le sur 421online.com (gratuit, sans inscription, lien en bio)
+#421 #troisas #jeudedés #dés #apéro #jeuxdebar #jeuenligne
+
+## 421online-dilemme.mp4 — « Tu gardes ou tu relances ? »
+Paire de 6 et un seul lancer restant… tu gardes ou tu relances ? 🤔
+Réponds en commentaire, on fait les comptes 👇
+Viens trancher en jouant : 421online.com (lien en bio)
+#421 #jeudedés #dés #apéro #quiz #jeuxdebar #jeuenligne
+
+## Conseils de publication
+- Format : vertical 1080×1920, 10 à 15 s, son inclus (claquements des dés).
+- Même vidéo sur TikTok, Instagram Reels, YouTube Shorts et Facebook ; sur X / Bluesky, la même avec un texte plus court.
+- Heures qui marchent souvent pour un jeu d'apéro : 18 h – 21 h, et le week-end en fin de matinée.
+- Mettre « 421online.com » en lien de profil (bio) sur chaque réseau.

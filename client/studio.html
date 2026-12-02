@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Studio vidéo 421 (outil interne, non publié)</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0b0710; overflow: hidden; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; }
+  #tray { position: absolute; inset: 0; }
+  #tray canvas { display: block; width: 100% !important; height: 100% !important; }
+  .ov { position: absolute; left: 0; right: 0; text-align: center; color: #fff; pointer-events: none; transition: opacity .25s, transform .25s; padding: 0 28px; }
+  #top { top: 70px; font-weight: 800; font-size: 54px; line-height: 1.02; text-shadow: 0 4px 0 #000, 0 0 24px rgba(0,0,0,.8); }
+  #mid { top: 44%; font-weight: 900; font-size: 96px; color: #f1cc7d; text-shadow: 0 6px 0 #5a3a08, 0 0 40px rgba(0,0,0,.9); transform: scale(.6); opacity: 0; }
+  #mid.on { transform: scale(1); opacity: 1; }
+  #bot { bottom: 70px; font-weight: 800; font-size: 40px; text-shadow: 0 3px 0 #000; }
+  #brand { position: absolute; top: 18px; left: 0; right: 0; text-align: center; color: #f1cc7d; font-weight: 800; font-size: 26px; letter-spacing: .08em; text-shadow: 0 2px 0 #000; }
+  #end { position: absolute; inset: 0; display: none; place-items: center; align-content: center; gap: 18px; background: radial-gradient(circle at 50% 40%, #3a1f4f, #0b0710 70%); color: #fff; text-align: center; }
+  #end.on { display: grid; }
+  #end b { font-size: 92px; color: #f1cc7d; text-shadow: 0 6px 0 #5a3a08; }
+  #end span { font-size: 44px; font-weight: 800; }
+  #end small { font-size: 30px; opacity: .85; }
+</style>
+</head>
+<body>
+<div id="tray"></div>
+<div id="brand">421ONLINE.COM</div>
+<div id="top" class="ov"></div>
+<div id="mid" class="ov"></div>
+<div id="bot" class="ov"></div>
+<div id="end"><b>421online.com</b><span id="end1"></span><small id="end2"></small></div>
+<script type="module" src="./src/studio/studio.ts"></script>
+</body>
+</html>
