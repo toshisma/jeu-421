@@ -41,4 +41,29 @@ export const SCENARIOS = {
       ...end(9.5, 'Viens trancher en jouant', 'Gratuit, sans inscription'),
     ],
   },
+  'nenette': {
+    duration: 13,
+    timeline: [
+      { at: 0, do: 'text', args: ['top', 'Le pire coup du 421 ?<br>La nénette.'] },
+      { at: 0.4, do: 'roll', args: [[2, 5, 6], [false, false, false], 41] },
+      { at: 3.0, do: 'text', args: ['bot', 'Je garde le 2…'] },
+      { at: 3.4, do: 'roll', args: [[2, 2, 1], [true, false, false], 42] },
+      { at: 6.2, do: 'text', args: ['bot', ''] },
+      { at: 6.2, do: 'text', args: ['mid', '2-2-1… aïe'] },
+      { at: 8.0, do: 'text', args: ['top', 'Ça t’est déjà arrivé ?'] },
+      ...end(10.5, 'Prends ta revanche', 'Gratuit, sans inscription'),
+    ],
+  },
+  'brelan': {
+    duration: 13,
+    timeline: [
+      { at: 0, do: 'text', args: ['top', 'Deux 6 sur la table.<br>On tente le brelan ?'] },
+      { at: 0.4, do: 'roll', args: [[6, 3, 6], [false, false, false], 51] },
+      { at: 3.0, do: 'text', args: ['bot', 'Un seul dé à relancer…'] },
+      { at: 3.4, do: 'roll', args: [[6, 6, 6], [true, false, true], 52] },
+      { at: 6.4, do: 'text', args: ['bot', ''] },
+      { at: 6.4, do: 'text', args: ['mid', 'BRELAN DE 6 !'] },
+      ...end(10.0),
+    ],
+  },
 };
