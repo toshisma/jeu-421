@@ -758,7 +758,9 @@ export async function startServer(opts: ServerOptions) {
       const m = r.members.find((x) => x.id === p.id);
       if (!m?.userId || m.bot || m.left) continue;
       const cur = accounts.jackpot.current();
-      if (!jpMeets(cur.condition, turns, g.players.length)) continue;
+      // « À 4 joueurs ou plus » : seuls les vrais joueurs comptent (la partie rapide complète avec des ordinateurs).
+      const humanCount = g.players.filter((q) => r.members.some((x) => x.id === q.id && !x.bot)).length;
+      if (!jpMeets(cur.condition, turns, humanCount)) continue;
       const w = accounts.jackpot.win(m.userId, cur.round, cur.condition);
       if (w) {
         io.to(r.code).emit('jackpot:table', { ...w, playerId: m.id });

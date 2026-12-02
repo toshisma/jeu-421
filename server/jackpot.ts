@@ -38,7 +38,7 @@ interface Row {
 export const JP_LABEL_FR: Record<JpCondition, string> = {
   'trois-as-sec': 'trois as sec',
   '421-sec-x2': 'deux 421 secs de suite',
-  '421-sec-4j': '421 sec à 4 joueurs ou plus',
+  '421-sec-4j': '421 sec à 4 vrais joueurs ou plus',
   'nenette-puis-421': 'nénette puis 421 sec',
   'brelan-6-sec': 'trois six sec',
 };

@@ -7,6 +7,11 @@
 export interface ChangelogEntry { version: string; date: string; title: string; items: string[] }
 
 export const CHANGELOG: ChangelogEntry[] = [
+  { version: '0.66', date: '2026-12-02T18:05:00+01:00', title: 'Le Jackpot du 421', items: [
+    'Nouveau : le Jackpot du 421 ! Une cagnotte de pièces offerte par la maison, qui grossit à chaque partie de 421 jouée avec un compte, sans plafond.',
+    'Pour la remporter, réussissez la condition du moment pendant une partie de 421 en ligne (pour commencer : trois as au premier lancer). La condition change à chaque gagnant.',
+    'Le montant brille sur la tuile du 421 de l’accueil ; tous les détails sont dans le menu du 421.',
+  ] },
   { version: '0.65', date: '2026-12-02T16:05:00+01:00', title: '421online sur les réseaux', items: [
     'Suivez le jeu sur TikTok, Instagram et X : les liens sont dans le menu « Plus », rubrique « Suivez-nous ». Beaux coups, défis et règles en vidéo chaque jour.',
     'Correction : les liens vers les guides, en bas du menu « Plus », affichaient un nom technique au lieu de leur titre.',
