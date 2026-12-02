@@ -1,0 +1,9 @@
+{ "name": "probas", "format": "portrait", "slides": [
+  { "kicker": "Le 421 en chiffres", "title": "Tes chances\nen un seul lancer", "dice": [4, 2, 1], "body": "Les vrais calculs, sur les 216 lancers possibles." },
+  { "kicker": "Le 4-2-1", "title": "1 chance sur 36", "dice": [4, 2, 1], "big": "2,8 %", "body": "6 lancers sur 216 donnent 4-2-1." },
+  { "kicker": "Trois as", "title": "1 chance sur 216", "dice": [1, 1, 1], "big": "0,5 %", "body": "Aussi rare qu'un 6-6-6… mais bien plus fort." },
+  { "kicker": "N'importe quel brelan", "title": "1 chance sur 36", "dice": [5, 5, 5], "big": "2,8 %", "body": "Du 2-2-2 au 6-6-6, trois dés pareils." },
+  { "kicker": "Une suite", "title": "1 chance sur 9", "dice": [6, 5, 4], "big": "11 %", "body": "6-5-4, 5-4-3, 4-3-2 ou 3-2-1." },
+  { "kicker": "La nénette", "title": "1 chance sur 72", "dice": [2, 2, 1], "big": "1,4 %", "body": "Rare… mais toujours au pire moment." },
+  { "kicker": "À toi", "title": "Défie le hasard !", "body": "Gratuit, sans inscription, entre amis ou contre l'ordinateur." }
+] }

@@ -1,0 +1,9 @@
+{ "name": "combos", "format": "portrait", "slides": [
+  { "kicker": "Le 421 expliqué", "title": "Les combinaisons,\ndu meilleur au pire", "dice": [4, 2, 1], "body": "Tu les connais toutes ?" },
+  { "kicker": "N°1", "title": "Le 4-2-1", "dice": [4, 2, 1], "body": "Le coup roi. Il vaut le plus de jetons." },
+  { "kicker": "N°2", "title": "Trois as", "dice": [1, 1, 1], "body": "Juste derrière le 4-2-1." },
+  { "kicker": "Ensuite", "title": "Deux as + un dé", "dice": [6, 1, 1], "body": "6-1-1 vaut 6 jetons, et bat le brelan de 6." },
+  { "kicker": "Puis", "title": "Les suites", "dice": [6, 5, 4], "body": "6-5-4, 5-4-3… jusqu'à 3-2-1." },
+  { "kicker": "Tout en bas", "title": "La nénette", "dice": [2, 2, 1], "body": "2-2-1, le pire coup du jeu. Aïe." },
+  { "kicker": "À toi", "title": "Lance les dés !", "body": "Gratuit, sans inscription, entre amis ou contre l'ordinateur." }
+] }
