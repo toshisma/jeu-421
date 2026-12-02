@@ -8,6 +8,7 @@ import { OnlineController, OnlineSession } from '../game/online';
 import { loadSession, type Settings } from '../settings';
 import { ConfigEditor } from './ConfigEditor';
 import { GameScreen, type EndReward } from './GameScreen';
+import { JackpotReminder, JackpotTable } from './Jackpot';
 import type { Appearance } from '../../../shared/progress/catalog';
 import type { RewardContext } from '../../../shared/progress/profile';
 import type { GameState } from '../../../shared/engine';
@@ -116,9 +117,11 @@ export function OnlineFlow({ mode, settings, onSettings, onExit, onCancel, appea
     return (
       <>
         <GameScreen controller={controller} settings={settings} onSettings={onSettings} onExit={onExit}
-          appearance={appearance} pa={pa} onGameEnd={(st, ctx) => onGameEnd(st, controller.meId, ctx)} />
+          appearance={appearance} pa={pa} onGameEnd={(st, ctx) => onGameEnd(st, controller.meId, ctx)} topExtra={<JackpotReminder />} />
         <Notices session={session} />
         <Chat session={session} pa={pa} />
+        {/* Jackpot du 421 : rappel discret et grande fête quand quelqu'un le remporte à la table */}
+        {!session.spectating && <JackpotTable meId={session.playerId} />}
       </>
     );
   }

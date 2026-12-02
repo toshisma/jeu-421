@@ -25,6 +25,7 @@ import {
 import { SEASONS } from '../shared/progress/dice-collection';
 import { CAPSULES } from '../shared/cards/catalog';
 import { createSocial } from './social';
+import { createJackpot } from './jackpot';
 import type { VerifiedGame } from './bistrots';
 import { createMessages } from './messages';
 import { muteText } from '../shared/moderation';
@@ -107,6 +108,8 @@ export function createAccounts(store: Store, opts: AccountsOptions = {}) {
   const serie = createSerie({ store, now: () => opts.now?.() ?? Date.now() });
   // Classement solo de la semaine (victoires contre l'ordinateur vérifiées par le serveur, 4 jeux).
   const soloWeek = createSoloWeek({ store, now: () => opts.now?.() ?? Date.now(), push: (u, t, b, url) => void social.push(u, t, b, url), rollEveryMs: opts.soloWeekRollMs });
+  // Jackpot du 421 (server/jackpot.ts) : alimenté par les parties terminées des comptes, gagné en ligne seulement.
+  const jackpot = createJackpot({ store, now: () => opts.now?.() ?? Date.now(), push: (u, t, b, url) => void social.push(u, t, b, url), news: (t) => news(t) });
   const MIN_SOLO = opts.minSoloMs ?? 20_000;
   const SOLO_CAP = opts.soloDailyCap ?? 40;
   const ATTEMPTS = opts.authAttempts ?? 12;
@@ -404,6 +407,8 @@ export function createAccounts(store: Store, opts: AccountsOptions = {}) {
       const applied = applyGameEnd(store.profileOf(store.userById(u.id) ?? u), reward, ctx, day);
       store.saveProfile(u.id, applied.profile);
       if (!ctx.suddenDeath) { leagueGain(u.id, reward.xp); checkReferral(u.id); if (facts.won) clubWin(u.id); } else serie.played(u.id);
+      // Jackpot du 421 : une partie solo rejouée par le serveur l'alimente (+1), mais ne peut pas le gagner.
+      jackpot.contribute(u.id);
       // Classement solo : pas la mort subite (une seule manche).
       const week = ctx.suddenDeath ? null : soloWeek.record(u.id, { game: '421', won: facts.won, level: facts.difficulty, opponents: facts.opponents, big: facts.count421 > 0 || (facts.combos['111'] ?? 0) > 0 });
       return res.json({ ok: true, verified: true, reward, applied: { ...applied, profile: store.profileOf(store.userById(u.id)!) }, ...(tdcResult ? { tdc: tdcResult } : {}), ...(week ? { week } : {}) });
@@ -1156,5 +1161,5 @@ export function createAccounts(store: Store, opts: AccountsOptions = {}) {
   // Saint-Nicolas et fêtes : calendrier de l'avent (jour du serveur).
   createFetes({ router, store, auth, userOf, fail, now: () => opts.now?.() ?? Date.now() });
 
-  return { serie, social, messages, cards, enigme, router, dixMilleOnlineEnd, pokerOnlineEnd, setPresence, setCfPresence, seasonGame, rollSeasons, userFromToken, recordRivalry, rollLeagues, weekId, onlineGameEnd, publicInfo, coinsOf, adjust, stake, release, winPot, tournamentEnd, isBlocked, setVerifiedGame };
+  return { jackpot, serie, social, messages, cards, enigme, router, dixMilleOnlineEnd, pokerOnlineEnd, setPresence, setCfPresence, seasonGame, rollSeasons, userFromToken, recordRivalry, rollLeagues, weekId, onlineGameEnd, publicInfo, coinsOf, adjust, stake, release, winPot, tournamentEnd, isBlocked, setVerifiedGame };
 }

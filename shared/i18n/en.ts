@@ -1,3 +1,4 @@
+import { jpEn } from './zones/jackpot.en'; // jackpot du 421
 import { fbEn } from './zones/feedback.en'; // boîte à idées
 import { enligneEn } from './zones/enligne.en';
 import { mpmodEn } from './zones/mpmod.en';
@@ -398,4 +399,5 @@ export const en: Partial<Record<MessageKey, string>> = {
   ...ccfEn,
   ...thmEn,
   ...fbEn,
+  ...jpEn,
 };

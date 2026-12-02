@@ -1,3 +1,4 @@
+import { jpFr } from './zones/jackpot.fr'; // jackpot du 421
 import { fbFr } from './zones/feedback.fr'; // boîte à idées
 import { enligneFr } from './zones/enligne.fr';
 import { mpmodFr } from './zones/mpmod.fr';
@@ -42,6 +43,7 @@ export const fr = {
   ...ccfFr,
   ...thmFr,
   ...fbFr,
+  ...jpFr,
   ...pokerFr,
   "common.back": "Retour",
   "common.close": "Fermer",

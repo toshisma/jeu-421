@@ -91,6 +91,9 @@ function openPresence(io: typeof import('socket.io-client').io) {
     socket = io(url, { auth: { device: deviceId(), token }, transports: ['websocket', 'polling'] });
     socket.on('connect', () => { lastSent = ''; flush(); });
     socket.on('account:banned', ({ text }: { text: string }) => window.dispatchEvent(new CustomEvent('421:banned', { detail: text })));
+    // Jackpot du 421 : montant en direct et gains (client/src/ui/Jackpot.tsx).
+    socket.on('jackpot', (d: unknown) => window.dispatchEvent(new CustomEvent('421:jackpot', { detail: d })));
+    socket.on('jackpot:won', (d: unknown) => window.dispatchEvent(new CustomEvent('421:jackpot-won', { detail: d })));
   } catch { socket = null; }
 }
 

@@ -5449,3 +5449,101 @@ button.mode-chip { cursor: pointer; }
 .plus-social > span { font-weight: 800; font-size: 14px; color: var(--gold, #f1cc7d); margin-right: 2px; }
 .plus-social a { flex: none; padding: 6px 11px; border-radius: 999px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); color: #fff; font-weight: 700; font-size: 14px; text-decoration: none; }
 .plus-social a:hover { background: rgba(255,255,255,.16); }
+
+/* ---------------------------------------------------------------------------------------------
+   Jackpot du 421 (client/src/ui/Jackpot.tsx) : pièce dorée, pastille de l'accueil, bandeau du menu
+   du 421, rappel en partie en ligne, grande fête du gain, annonce aux autres joueurs.
+   --------------------------------------------------------------------------------------------- */
+.jp-coin { flex: none; position: relative; display: inline-grid; place-items: center; border-radius: 50%; font-style: normal;
+  background: radial-gradient(circle at 35% 30%, #fff6cf 0 8%, #ffd863 26%, #e9a922 58%, #9c6312 100%);
+  box-shadow: inset 0 0 0 1.5px rgba(255,246,207,0.75), inset 0 -2px 3px rgba(110,60,0,0.55), 0 1px 2px rgba(0,0,0,0.45); }
+.jp-coin::after { content: ''; position: absolute; inset: 16%; border-radius: 50%; border: 1px dashed rgba(122,72,8,0.55); }
+.jp-coin b { font: 900 9px/1 var(--cond); color: #7a4708; letter-spacing: -0.02em; transform: scale(0.85); opacity: 0.85; }
+@keyframes jp-shimmer { 0% { background-position: -160% 0; } 60%, 100% { background-position: 260% 0; } }
+@keyframes jp-pulse { 0%, 100% { transform: rotate(-4deg) scale(1); } 50% { transform: rotate(-4deg) scale(1.06); } }
+@keyframes jp-bump { 30% { transform: rotate(-4deg) scale(1.22); } }
+@keyframes jp-sweep { 0% { transform: translateX(-120%) skewX(-20deg); } 55%, 100% { transform: translateX(320%) skewX(-20deg); } }
+
+/* Accueil : pastille posée sur le coin de la tuile du 421 */
+.jp-pill { position: absolute; z-index: 3; top: -14px; right: 6px; display: inline-flex; align-items: center; gap: 3px; padding: 2px 7px 2px 3px; border-radius: 999px;
+  font: 900 13.5px/1 var(--cond); color: #3a1d02; letter-spacing: 0.01em;
+  background: linear-gradient(100deg, #f7c443 0%, #ffe9a3 22%, #ffd257 40%, #e0a020 62%, #fff0b8 80%, #f2b632 100%); background-size: 220% 100%;
+  box-shadow: 0 0 0 1.5px #fff3c4, 0 0 12px rgba(255,205,80,0.85), 0 2px 0 #8a560c;
+  transform: rotate(-4deg); animation: jp-shimmer 3.2s linear infinite, jp-pulse 2.4s ease-in-out infinite; }
+.jp-pill.bump { animation: jp-shimmer 3.2s linear infinite, jp-bump 0.7s ease-out; }
+.jp-pill b { font: inherit; }
+.mm-mode.has-jp { overflow: visible; }
+.mm-modes:not(.four) .mm-mode.has-jp .jp-pill { right: 40px; }
+
+/* Menu du 421 : grand bandeau doré */
+.jp-banner { position: relative; flex: none; display: flex; flex-direction: column; gap: 6px; padding: 12px 14px 10px; border-radius: 20px; overflow: hidden; isolation: isolate; color: #2b1502;
+  background: radial-gradient(120% 140% at 0% 0%, #fff1b5 0%, #f7c94b 30%, #d6921b 70%, #94570b 100%);
+  box-shadow: 0 0 0 2px #fff0bd, 0 0 0 4px #9c620f, 0 0 26px rgba(255,196,60,0.55), 0 10px 20px rgba(0,0,0,0.45); }
+.jp-banner::before { content: ''; position: absolute; inset: 5px; border-radius: 15px; border: 1px dashed rgba(110,60,0,0.4); pointer-events: none; }
+.jp-banner::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: repeating-conic-gradient(from 0deg at 12% 18%, rgba(255,255,255,0.16) 0 8deg, transparent 8deg 22deg); }
+.jp-shine { position: absolute; top: -20%; bottom: -20%; left: 0; width: 34%; z-index: 0; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.65), transparent); animation: jp-sweep 3.6s ease-in-out infinite; }
+.jp-banner > * { position: relative; z-index: 1; }
+.jp-banner.bump .jp-amount { animation: jp-bump 0.7s ease-out; }
+.jp-top { display: flex; align-items: center; gap: 10px; }
+.jp-coins { flex: none; position: relative; width: 50px; height: 40px; }
+.jp-coins .jp-coin:first-child { position: absolute; left: 0; top: 2px; }
+.jp-coins .jp-coin:last-child { position: absolute; right: 0; bottom: 0; transform: rotate(14deg); }
+.jp-coins .jp-coin:first-child b { font-size: 12px; }
+.jp-head { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.jp-kicker { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font: 800 13px/1.1 var(--cond); text-transform: uppercase; letter-spacing: 0.08em; color: #5a2e03; }
+.jp-kicker em { font: 800 10.5px/1 var(--font); font-style: normal; letter-spacing: 0.02em; text-transform: none; padding: 3px 7px; border-radius: 999px; background: #7a1d12; color: #ffe6b0; box-shadow: 0 1px 0 rgba(0,0,0,0.35); }
+.jp-amount { display: block; font: 900 38px/0.95 var(--cond); color: #fff; letter-spacing: 0.01em; transform-origin: left center;
+  text-shadow: 0 2px 0 #8a4f06, 0 3px 0 #5a3204, 0 0 14px rgba(255,240,180,0.85); font-variant-numeric: tabular-nums; }
+.jp-amount small { font: 800 16px/1 var(--cond); color: #fff4cf; text-shadow: 0 1px 0 #6b3c05; }
+.jp-cond { margin: 0; font: 700 13.5px/1.3 var(--font); color: #2b1502; background: rgba(255,250,230,0.55); padding: 6px 9px; border-radius: 10px; box-shadow: inset 0 0 0 1px rgba(122,72,8,0.25); }
+.jp-cond span { font-weight: 800; color: #7a1d12; }
+.jp-foot { display: flex; align-items: center; gap: 8px; }
+.jp-last { flex: 1; min-width: 0; font: 700 11.5px/1.25 var(--font); color: #4a2603; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.jp-btn { flex: none; border: 0; cursor: pointer; font: 800 13px/1 var(--font); padding: 9px 13px; border-radius: 999px; color: #fff3cf;
+  background: linear-gradient(180deg, #c2410c, #7a1d12); box-shadow: inset 0 1px 0 rgba(255,255,255,0.3), 0 3px 0 #4a0f08; }
+.jp-btn:active { transform: translateY(2px); box-shadow: inset 0 1px 0 rgba(255,255,255,0.3), 0 1px 0 #4a0f08; }
+.jp-note { margin: 0; font: 600 11px/1.3 var(--font); color: #4a2603; opacity: 0.9; }
+
+/* Partie en ligne : petit rappel sous le haut de l'écran (joueurs, manche), au centre */
+.jp-ingame { position: absolute; z-index: 2; top: calc(100% + 6px); left: 50%; transform: translateX(-50%); pointer-events: none;
+  display: inline-flex; align-items: center; gap: 4px; max-width: calc(100vw - 40px); padding: 3px 9px 3px 4px; border-radius: 999px;
+  background: rgba(20,12,2,0.72); box-shadow: 0 0 0 1px rgba(255,210,90,0.6), 0 0 10px rgba(255,190,60,0.3); color: #ffe39a; }
+.jp-ingame b { font: 900 13px/1 var(--cond); }
+.jp-ingame small { font: 700 10.5px/1 var(--font); color: rgba(255,240,200,0.85); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+
+/* Grande fête du gain */
+.jp-party { position: fixed; inset: 0; z-index: 400; display: grid; place-items: center; padding: 16px; background: radial-gradient(circle at 50% 45%, rgba(80,45,0,0.75), rgba(0,0,0,0.85)); animation: jp-fade 0.3s ease-out; overflow: hidden; }
+@keyframes jp-fade { from { opacity: 0; } }
+.jp-party-rays { position: absolute; left: 50%; top: 45%; width: 180vmax; height: 180vmax; margin: -90vmax 0 0 -90vmax; pointer-events: none;
+  background: repeating-conic-gradient(rgba(255,214,90,0.22) 0 9deg, transparent 9deg 22deg); animation: jp-spin 14s linear infinite; }
+@keyframes jp-spin { to { transform: rotate(360deg); } }
+.jp-party-rain { position: absolute; inset: 0; pointer-events: none; }
+.jp-party-rain .jp-coin { position: absolute; top: -40px; animation: jp-fall 2.8s linear infinite; }
+@keyframes jp-fall { to { transform: translateY(115vh) rotate(540deg); } }
+.jp-party-card { position: relative; width: min(340px, 100%); display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 20px 18px 16px; border-radius: 24px; text-align: center; color: #2b1502;
+  background: radial-gradient(120% 120% at 50% 0%, #fff4c4 0%, #f7c94b 40%, #c98314 100%);
+  box-shadow: 0 0 0 3px #fff0bd, 0 0 0 6px #9c620f, 0 0 60px rgba(255,200,70,0.8); animation: jp-pop 0.55s cubic-bezier(.2,1.6,.4,1); }
+@keyframes jp-pop { from { transform: scale(0.4); opacity: 0; } }
+.jp-party-card > .jp-coin b { font-size: 20px; }
+.jp-party-card h2 { margin: 2px 0 0; font: 900 44px/1 var(--cond); letter-spacing: 0.04em; color: #fff; text-shadow: 0 3px 0 #8a4f06, 0 5px 0 #5a3204, 0 0 22px rgba(255,255,255,0.8); }
+.jp-party-amount { margin: 0; font: 900 40px/1 var(--cond); color: #7a1d12; font-variant-numeric: tabular-nums; }
+.jp-party-amount small { font-size: 18px; }
+.jp-party-who { margin: 0; font: 800 16px/1.3 var(--font); }
+.jp-party-small { margin: 0; font: 600 12.5px/1.3 var(--font); color: #4a2603; }
+.jp-party-card .jp-btn { margin-top: 8px; font-size: 15px; padding: 11px 22px; }
+
+/* Annonce aux autres joueurs */
+.jp-toast { position: fixed; z-index: 120; left: 50%; top: calc(10px + var(--sat, env(safe-area-inset-top))); transform: translateX(-50%); width: max-content; max-width: calc(100vw - 32px);
+  display: flex; align-items: center; gap: 8px; padding: 9px 14px 9px 9px; border-radius: 16px; cursor: pointer; color: #2b1502; font: 800 13.5px/1.3 var(--font);
+  background: linear-gradient(100deg, #f7c443, #ffe9a3 35%, #f2b632 70%, #ffe08a); background-size: 220% 100%;
+  box-shadow: 0 0 0 2px #fff0bd, 0 0 18px rgba(255,200,70,0.7), 0 8px 18px rgba(0,0,0,0.45); animation: jp-drop 0.45s cubic-bezier(.2,1.4,.4,1), jp-shimmer 3s linear infinite; }
+@keyframes jp-drop { from { transform: translate(-50%, -140%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .jp-pill, .jp-pill.bump, .jp-shine, .jp-banner.bump .jp-amount, .jp-party, .jp-party-rays, .jp-party-card, .jp-toast { animation: none; }
+  .jp-party-rain { display: none; }
+}
+/* Le bandeau du jackpot allonge le menu du 421 : la vitrine 3D garde sa hauteur au lieu de se tasser. */
+.classic-menu:has(.jp-banner) .h2-main > .h2-hero { flex-shrink: 0; }

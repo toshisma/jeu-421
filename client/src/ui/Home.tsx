@@ -40,6 +40,7 @@ import { FetesBanner, FetesSheet, fetesBannerDue } from '../fetes/Fetes';
 import { CampaignHomeCard, campaignStarsOf } from '../campaigns/HomeCard';
 import { showQuickPlay } from '../quickPlay';
 import { SerieChip } from './Serie';
+import { JackpotPill, useJackpot } from './Jackpot';
 
 
 export interface HomeProps {
@@ -75,16 +76,19 @@ export interface HomeProps {
 type SheetKind = 'coffre' | 'cadeau' | 'missions' | 'discord';
 
 /** Grande entrée d'un jeu : illustration, nom, ce qui l'attend. */
-function ModeCard({ tone, title, art, status, hot, badge, live, camp, onClick }: {
+function ModeCard({ tone, title, art, status, hot, badge, live, camp, extra, onClick }: {
   tone: 'classique' | 'cartes' | 'dixmille' | 'poker'; title: string; art: React.ReactNode; status: React.ReactNode; hot?: boolean; badge?: string;
   /** Personnes dans ce jeu en ce moment (pastille sur l'illustration, 0 compris ; rien tant que le serveur n'a pas répondu). */
   live?: number;
   /** Campagne solo du jeu : étoiles gagnées (pastille sur l'illustration, au-dessus des joueurs en ligne). */
   camp?: { stars: number; max: number };
+  /** Pastille en plus sur la tuile (jackpot du 421). */
+  extra?: React.ReactNode;
   onClick: () => void;
 }) {
   return (
-    <button className={`mm-mode ${tone}${hot ? ' hot' : ''}`} onClick={onClick}>
+    <button className={`mm-mode ${tone}${hot ? ' hot' : ''}${extra ? ' has-jp' : ''}`} onClick={onClick}>
+      {extra}
       <span className="mm-mode-art" aria-hidden>{art}</span>
       {live != null && <span className={`mm-mode-live${live ? "" : " zero"}`} title={tr('onl.gameAria', { n: live })}><i className="live-dot" aria-hidden /><b aria-hidden>{live}</b><span className="sr-only">{tr('onl.gameAria', { n: live })}</span></span>}
       {camp && <span className={`mm-mode-camp${camp.stars ? '' : ' zero'}`} title={tr('chm.modeAria', { n: camp.stars, max: camp.max })}><span aria-hidden>★{camp.stars}<small>/{camp.max}</small></span><span className="sr-only">{tr('chm.modeAria', { n: camp.stars, max: camp.max })}</span></span>}
@@ -119,6 +123,8 @@ export function Home(props: HomeProps) {
   useEffect(() => { const t = setInterval(() => setNow(Date.now()), 15_000); return () => clearInterval(t); }, []);
   useEffect(() => { if (!toast) return; const t = setTimeout(() => setToast(null), 2600); return () => clearTimeout(t); }, [toast]);
   const online = useOnlineNow();
+  // Jackpot du 421 : pastille dorée sur la tuile du 421 (aucune rangée en plus sur l'accueil).
+  const jackpot = useJackpot();
   const liveIn = (g: 'classique' | 'cf' | 'courtisan' | 'poker') => online?.games[g === 'classique' ? '421' : g];
   const prog = useProgramme(pa.token);
   const cf = useCfPeek(pa);
@@ -265,6 +271,7 @@ export function Home(props: HomeProps) {
 
         <nav className={`mm-modes${props.onPoker ? " four" : ""}`} aria-label={tr('app.les_jeux')}>
           <ModeCard tone="classique" camp={campaignStarsOf(profile, '421')} title={tr('app.421_classique')} onClick={props.onClassic} live={liveIn('classique')} {...classic}
+            extra={jackpot && !STANDALONE ? <JackpotPill jp={jackpot} /> : undefined}
             art={<span className="mm-plate">421</span>} />
           <ModeCard tone="cartes" camp={campaignStarsOf(profile, 'cf')} title="Coups Fourrés" onClick={props.onCards} live={liveIn('cf')} {...cardsSt}
             art={<span className="mm-fan"><i className="h" /><i className="v" /><i className="p" /></span>} />

@@ -86,6 +86,8 @@ export class OnlineSession {
       this.emitEvent({ type: 'roll', roll: m.roll, seed: m.seed, gesture: m.gesture, state: m.state });
     });
     this.socket.on('profile:reward', (r: EndReward) => this.onReward?.(r));
+    // Jackpot du 421 remporté à cette table : grande fête pour tout le monde (client/src/ui/Jackpot.tsx).
+    this.socket.on('jackpot:table', (d: unknown) => window.dispatchEvent(new CustomEvent('421:jackpot-table', { detail: d })));
     this.socket.on('profile:update', ({ profile }: { profile: Profile }) => this.onProfile?.(profile));
     this.socket.on('tournament:state', (t: PublicTournament) => { this.tournament = t; this.emitMeta(); });
     this.socket.on('tournament:removed', ({ reason }: { reason: string }) => { this.removed = reason; this.tcode = ''; saveSession(null); this.emitMeta(); });

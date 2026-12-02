@@ -1,3 +1,4 @@
+import { jpNl } from './zones/jackpot.nl'; // jackpot du 421
 import { fbNl } from './zones/feedback.nl'; // boîte à idées
 import { enligneNl } from './zones/enligne.nl';
 import { mpmodNl } from './zones/mpmod.nl';
@@ -88,4 +89,5 @@ export const nl: Partial<Record<MessageKey, string>> = {
   ...ccfNl,
   ...thmNl,
   ...fbNl,
+  ...jpNl,
 };

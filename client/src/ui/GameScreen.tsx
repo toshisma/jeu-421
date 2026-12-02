@@ -58,6 +58,8 @@ interface Props {
   tableExit?: { label: string; note?: (state: GameState) => string };
   /** Partie contre le patron de la semaine. */
   bossId?: string;
+  /** Petit rappel posé juste sous le haut de l'écran (jackpot du 421 en ligne), sans changer la mise en page. */
+  topExtra?: React.ReactNode;
   /**
    * Sorti avant la fin (place définitive) : récompense tout de suite, puis « Empocher et quitter »
    * ou « Continuer à regarder ». `false` : désactivé (partie guidée). Une fonction adapte le
@@ -89,7 +91,7 @@ const NO_KEEP = [false, false, false];
 const MEDALS = ['🥇', '🥈', '🥉'];
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-export function GameScreen({ controller, settings, onSettings, onExit, personas, appearance, onGameEnd, onGameStart, pa, tableExit, bossId, early, guestInvite, endExtra }: Props) {
+export function GameScreen({ controller, settings, onSettings, onExit, personas, appearance, onGameEnd, onGameStart, pa, tableExit, bossId, early, guestInvite, endExtra, topExtra }: Props) {
   const tray = useRef<DiceTrayHandle>(null);
   const [shown, setShown] = useState<GameState | null>(null);
   const shownRef = useRef<GameState | null>(null);
@@ -575,6 +577,7 @@ export function GameScreen({ controller, settings, onSettings, onExit, personas,
           </PlayersRow>
         )}
         {s && <RoundTracker s={s} nameOf={nameOf} colorOf={(id) => metaOf(id)?.color} />}
+        {topExtra}
       </div>
 
       <aside className={`side${historyOpen ? ' open' : ''}`} ref={sideRef}>

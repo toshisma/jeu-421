@@ -28,6 +28,7 @@ import type { MessageKey } from '../../../shared/i18n';
 import { FETE_ICON, feteBoss, feteState } from '../../../shared/progress/fetes';
 import { FeteBossCard } from '../fetes/Fetes';
 import { TdcMenuCard } from '../comptoirs/MenuEntry';
+import { JackpotBanner } from './Jackpot';
 
 export interface ClassicMenuProps {
   profile: Profile; pa: ProfileApi; settings: Settings;
@@ -139,6 +140,9 @@ export function ClassicMenu(props: ClassicMenuProps) {
           <button className="h2-play" ref={playRef} onClick={props.onSolo}><Icon name="dice" size={26} /><span>{tr('g421.menu.playCpu')}</span><Icon name="back" size={20} /></button>
         </section>
 
+
+        {/* Jackpot du 421 : gagné seulement en ligne, juste au-dessus du jeu en ligne */}
+        {!STANDALONE && <JackpotBanner guest={!acc} onPlay={netOk ? (props.onQuick ?? props.onOnline) : undefined} onAccount={props.onAccount} />}
 
         {/* Jeu en ligne : la grande carte rouge et or */}
         {STANDALONE ? <p className="note">{tr('g421.menu.standalone')}</p> : (

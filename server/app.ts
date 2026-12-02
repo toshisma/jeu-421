@@ -11,7 +11,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Server, type Socket } from 'socket.io';
 import { DEFAULT_CONFIG, isSuddenDeath, sanitizeConfig, type GameConfig } from '../shared/config';
-import { createGame, currentPlayerId, drawTies, rollAction, stopAction, type GameState } from '../shared/engine';
+import { createGame, currentPlayerId, drawTies, rollAction, stopAction, type GameState, type RollRecord } from '../shared/engine';
 import { decide, type Difficulty } from '../shared/ai';
 import { AVATARS, MAX_SPECTATORS, isReaction, type Ack, type LiveEntry, type PublicRoom } from '../shared/protocol';
 import { sanitizeGesture, type ThrowGesture } from '../shared/gesture';
@@ -28,6 +28,8 @@ import { createModeration, type TableChatEntry } from './moderation';
 import { createPmMod } from './pm-mod';
 import { createBistrots } from './bistrots';
 import { createVie } from './vie';
+import { jackpotRouter } from './jackpot';
+import { jpMeets, type JpTurn } from '../shared/jackpot';
 import { createFeedback } from './feedback';
 import { muteText } from '../shared/moderation';
 import { today } from '../shared/progress/quests';
@@ -119,6 +121,11 @@ interface Room {
   games: number;
   /** Spectateurs (par socket) : ils voient tout, ne jouent pas, ne comptent pas comme joueurs. */
   spectators: Map<string, Spectator>;
+  /**
+   * Jackpot du 421 (partie en cours) : dernier résultat de tour vu par joueur, barrage ou non du dernier
+   * lancer de chacun, et tours terminés de chacun (dans l'ordre), pour juger la condition du moment.
+   */
+  jp?: { seen: Map<string, unknown>; rolloff: Map<string, boolean>; turns: Map<string, JpTurn[]> };
   /**
    * Partie rapide : table publique sans mise qui se complète toute seule avec des ordinateurs
    * après un moment d'attente, puis démarre après un court compte à rebours.
@@ -364,6 +371,8 @@ export async function startServer(opts: ServerOptions) {
   // La vie du jeu : ligne d'actualité de l'accueil (GET /api/vie) et mot du patron (admin). Autres sources : vie.addSource(…).
   const vie = createVie({ store, isAdmin: stats.isAdmin, userFromToken: accounts.userFromToken, log: admin.log, now: opts.accounts?.now });
   app.use('/api', vie.router);
+  // Jackpot du 421 : GET /api/jackpot (public) et /api/admin/jackpot (server/jackpot.ts).
+  app.use('/api', jackpotRouter(accounts.jackpot, { userFromToken: accounts.userFromToken, isAdmin: stats.isAdmin }));
   // Boîte à idées / signaler un souci (menu « Plus ») et son onglet d'administration « Idées ».
   const feedback = createFeedback({
     store, userFromToken: accounts.userFromToken, isAdmin: stats.isAdmin, log: admin.log, now: opts.accounts?.now, limits: opts.feedback,
@@ -503,6 +512,18 @@ export async function startServer(opts: ServerOptions) {
   const io = new Server(http, { cors: { origin: true } });
   admin.attach(io);
   stats.attach(io);
+  // Jackpot du 421 : montant diffusé à tous les visiteurs (connexion de présence, ouverte pour tous),
+  // au plus une fois toutes les 2 s ; gain annoncé à tous.
+  {
+    let last = 0, timer: NodeJS.Timeout | null = null;
+    const send = () => { timer = null; last = Date.now(); io.of('/presence').emit('jackpot', accounts.jackpot.state()); };
+    accounts.jackpot.onChange(() => {
+      if (timer) return;
+      const wait = Math.max(0, 2000 - (Date.now() - last));
+      if (wait === 0) send(); else { timer = setTimeout(send, wait); timer.unref?.(); }
+    });
+    accounts.jackpot.onWon(({ userId: _u, ...w }) => { io.of('/presence').emit('jackpot:won', w); });
+  }
   accounts.messages.attach(io);
   // Coups Fourrés en ligne : espace Socket.IO « /cf » et routes /api/cf/bot/*, /api/cf/friends…
   const cfOnline = createCfOnline({
@@ -688,6 +709,7 @@ export async function startServer(opts: ServerOptions) {
       if (!st.best || res.roll.combo.rank > st.best.rank) st.best = { label: res.roll.combo.label, rank: res.roll.combo.rank };
       r.stats.set(res.roll.playerId, st);
     }
+    jackpotTurns(r, res.roll);
     // Succès : manches perdues et maximum de jetons détenus, par joueur.
     const g0 = r.game;
     for (const p of g0.players) {
@@ -712,6 +734,37 @@ export async function startServer(opts: ServerOptions) {
     if (r.game.phase === 'fini' && !r.rewarded) {
       rewardOnline(r);
       if (r.tournament) tableDone(r);
+    }
+  }
+
+  /**
+   * Jackpot du 421 : repère les tours qui viennent de se terminer (résultat gardé, `lastResult` nouveau)
+   * et juge la condition du moment pour leur joueur. Seuls les comptes humains encore à la table peuvent
+   * gagner (ni ordinateur, ni invité, ni joueur parti). Le premier qui la remplit emporte la cagnotte.
+   */
+  function jackpotTurns(r: Room, roll?: RollRecord) {
+    const g = r.game;
+    if (!g) return;
+    const jp = (r.jp ??= { seen: new Map(), rolloff: new Map(), turns: new Map() });
+    if (roll) jp.rolloff.set(roll.playerId, roll.rolloff);
+    for (const p of g.players) {
+      const res = p.lastResult;
+      if (!res || jp.seen.get(p.id) === res) continue;
+      jp.seen.set(p.id, res);
+      const turns = jp.turns.get(p.id) ?? [];
+      turns.push({ kind: res.combo.kind, dice: [...res.dice], throws: res.throws, rolloff: jp.rolloff.get(p.id) ?? false });
+      if (turns.length > 8) turns.shift();
+      jp.turns.set(p.id, turns);
+      const m = r.members.find((x) => x.id === p.id);
+      if (!m?.userId || m.bot || m.left) continue;
+      const cur = accounts.jackpot.current();
+      if (!jpMeets(cur.condition, turns, g.players.length)) continue;
+      const w = accounts.jackpot.win(m.userId, cur.round, cur.condition);
+      if (w) {
+        io.to(r.code).emit('jackpot:table', { ...w, playerId: m.id });
+        notice(r, `${w.name} remporte le jackpot du 421 : ${w.amount} pièces !`);
+        profileTo(m.userId);
+      }
     }
   }
 
@@ -796,6 +849,8 @@ export async function startServer(opts: ServerOptions) {
       minutes: (Date.now() - r.startedAt) / 60000,
     }, m.day, abandoned(m));
     if (out && m.socketId) io.to(m.socketId).emit('profile:reward', out);
+    // Jackpot du 421 : une partie terminée (pas abandonnée) par un compte l'alimente (+1, plafond du jour).
+    if (!m.bot && !abandoned(m)) accounts.jackpot.contribute(m.userId);
     // Saison classée : entre au moins deux humains, sans mort subite ni ordinateur. Places parmi les humains :
     // un joueur qui a abandonné est dernier ; sinon 1 + humains (n'ayant pas abandonné) mieux classés.
     const humans = inGame.filter((x) => !x.bot);
@@ -974,6 +1029,7 @@ export async function startServer(opts: ServerOptions) {
     r.autoTurnOf = null;
     r.timeoutEnd = null;
     r.stats = new Map();
+    r.jp = { seen: new Map(), rolloff: new Map(), turns: new Map() };
     r.rewarded = false;
     r.paid = new Set();
     r.potPaid = new Map();
