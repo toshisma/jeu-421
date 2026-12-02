@@ -7,6 +7,10 @@
 export interface ChangelogEntry { version: string; date: string; title: string; items: string[] }
 
 export const CHANGELOG: ChangelogEntry[] = [
+  { version: '0.65', date: '2026-12-02T16:05:00+01:00', title: '421online sur les réseaux', items: [
+    'Suivez le jeu sur TikTok, Instagram et X : les liens sont dans le menu « Plus », rubrique « Suivez-nous ». Beaux coups, défis et règles en vidéo chaque jour.',
+    'Correction : les liens vers les guides, en bas du menu « Plus », affichaient un nom technique au lieu de leur titre.',
+  ] },
   { version: '0.64', date: '2026-11-28T05:55:00+01:00', title: 'Coups Fourrés : plus simple et plus lisible sur téléphone', items: [
     'Un seul gros bouton « Jouer » : on choisit ensuite contre l’ordinateur, en classé ou entre amis. Campagne, énigme et tournoi sont rangés dans « Défis ».',
     'Sur téléphone, les dés se rapprochent une fois arrêtés : ils sont bien plus grands. Le choix des dés à garder passe sous le bac.',

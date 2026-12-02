@@ -42,7 +42,7 @@ export const de: Partial<Record<MessageKey, string>> = {
   'title.courtier': 'Der Höfling: Farkle online mit Freunden',
   'nav.home': 'Start', 'nav.friends': 'Freunde', 'nav.collection': 'Sammlung', 'nav.shop': 'Shop', 'nav.more': 'Mehr', 'nav.label': 'Navigation',
   'plus.sound': 'Ton', 'plus.settings': 'Einstellungen', 'plus.install': 'Installieren', 'plus.search': 'Suchen: Regeln, Einstellungen, Club…', 'plus.searchLabel': 'Im Menü suchen', 'plus.seen': 'neu',
-  'plus.news': 'Neuigkeiten (v{v})', 'plus.newVersion': 'neue Version', 'plus.report': 'Problem melden', 'plus.privacy': 'Datenschutz',
+  'plus.news': 'Neuigkeiten (v{v})', 'plus.newVersion': 'neue Version', 'plus.report': 'Problem melden', 'plus.follow': 'Folge uns', 'plus.privacy': 'Datenschutz',
   'plus.g.mine': 'Mein Spiel', 'plus.g.players': 'Spieler', 'plus.g.settings': 'Einstellungen und Konto', 'plus.g.games': 'Die Spiele',
   'plus.profile': 'Profil und Erfolge', 'plus.pass': 'Monatspass', 'plus.quests': 'Tagesaufgaben', 'plus.recap': 'Monatsrückblick', 'plus.referral': 'Freund einladen', 'plus.sandbox': 'Übungsbrett',
   'plus.messages': 'Nachrichten', 'plus.club': 'Club', 'plus.duels': 'Freunde herausfordern', 'plus.discord': 'Discord des Spiels', 'plus.stats': 'Statistiken', 'plus.myAccount': 'Mein Konto', 'plus.account': 'Konto',

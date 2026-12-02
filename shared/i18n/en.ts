@@ -64,6 +64,7 @@ export const en: Partial<Record<MessageKey, string>> = {
   "plus.news": "What’s new (v{v})",
   "plus.newVersion": "new version",
   "plus.report": "Report a problem",
+  "plus.follow": "Follow us",
   "plus.privacy": "Privacy",
   "plus.g.mine": "My game",
   "plus.g.players": "Players",

@@ -42,7 +42,7 @@ export const nl: Partial<Record<MessageKey, string>> = {
   'title.courtier': 'De Hoveling: Farkle online met vrienden',
   'nav.home': 'Home', 'nav.friends': 'Vrienden', 'nav.collection': 'Collectie', 'nav.shop': 'Winkel', 'nav.more': 'Meer', 'nav.label': 'Navigatie',
   'plus.sound': 'Geluid', 'plus.settings': 'Instellingen', 'plus.install': 'Installeren', 'plus.search': 'Zoeken: regels, instellingen, club…', 'plus.searchLabel': 'Zoeken in het menu', 'plus.seen': 'nieuw',
-  'plus.news': 'Nieuw (v{v})', 'plus.newVersion': 'nieuwe versie', 'plus.report': 'Probleem melden', 'plus.privacy': 'Privacy',
+  'plus.news': 'Nieuw (v{v})', 'plus.newVersion': 'nieuwe versie', 'plus.report': 'Probleem melden', 'plus.follow': 'Volg ons', 'plus.privacy': 'Privacy',
   'plus.g.mine': 'Mijn spel', 'plus.g.players': 'Spelers', 'plus.g.settings': 'Instellingen en account', 'plus.g.games': 'De spellen',
   'plus.profile': 'Profiel en prestaties', 'plus.pass': 'Maandpas', 'plus.quests': 'Dagopdrachten', 'plus.recap': 'Maandoverzicht', 'plus.referral': 'Vriend uitnodigen', 'plus.sandbox': 'Oefenbak',
   'plus.messages': 'Berichten', 'plus.club': 'Club', 'plus.duels': 'Vrienden uitdagen', 'plus.discord': 'Discord van het spel', 'plus.stats': 'Statistieken', 'plus.myAccount': 'Mijn account', 'plus.account': 'Account',

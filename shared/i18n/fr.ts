@@ -72,6 +72,7 @@ export const fr = {
   "plus.news": "Nouveautés (v{v})",
   "plus.newVersion": "nouvelle version",
   "plus.report": "Signaler un problème",
+  "plus.follow": "Suivez-nous",
   "plus.privacy": "Confidentialité",
   "plus.g.mine": "Mon jeu",
   "plus.g.players": "Entre joueurs",

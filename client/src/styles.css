@@ -5444,3 +5444,8 @@ button.mode-chip { cursor: pointer; }
 .cfn-clock-float { position: fixed; z-index: 120; top: max(8px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); width: auto !important; padding: 7px 14px; border-radius: 999px; background: #f1cc7d; color: #2a1a05; font: 800 17px/1 'Barlow Condensed', sans-serif; box-shadow: 0 4px 14px rgba(0,0,0,.55); pointer-events: none; }
 .cfn-clock-float.low { background: #e04a3a; color: #fff; animation: cf-tour-pulse 1s ease-in-out infinite; }
 .cfn-keep.below { position: static; transform: none; padding: 2px 6px 2px 10px; background: rgba(0,0,0,.5); border: 1px solid rgba(255,255,255,.14); }
+/* Menu Plus : « Suivez-nous » (TikTok, Instagram, X). */
+.plus-social { display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; padding: 6px 0 2px; }
+.plus-social > span { font-weight: 800; font-size: 14px; color: var(--gold, #f1cc7d); margin-right: 2px; }
+.plus-social a { flex: none; padding: 6px 11px; border-radius: 999px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); color: #fff; font-weight: 700; font-size: 14px; text-decoration: none; }
+.plus-social a:hover { background: rgba(255,255,255,.16); }

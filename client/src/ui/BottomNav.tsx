@@ -24,6 +24,7 @@ import { DiscordCard, type useDiscord } from './Discord';
 import { ProfileView } from './ProfileView';
 import { FeedbackSheet } from './Feedback';
 import { tr, useLang } from '../i18n/lang';
+import type { MessageKey } from '../../../shared/i18n';
 import { FrenchOnlyNote } from '../i18n/LangSwitch';
 
 export type NavTab = 'home' | 'friends' | 'collection' | 'shop' | null;
@@ -125,15 +126,26 @@ function PlusMenu({ a, pa, settings, onChangeSettings, discord, unread, onSheet,
         );
       })}
       <FrenchOnlyNote />
+      {/* Réseaux du jeu (publications automatiques via Buffer, voir scripts/video et scripts/social). */}
+      <div className="plus-social">
+        <span>{tr('plus.follow')}</span>
+        {SOCIALS.map(([href, label]) => <a key={href} href={href} target="_blank" rel="noopener noreferrer">{label}</a>)}
+      </div>
       <div className="plus-foot">
         <button className="link small-link" onClick={() => pick(a.onChangelog)}>{tr('plus.news', { v: CURRENT_VERSION })}{changelogUnseen() && <i className="new-dot" aria-label={tr('plus.newVersion')} />}</button>
         <a className="link small-link" href={reportUrl()}>{tr('plus.report')}</a>
         <button className="link small-link" onClick={() => pick(a.onLegal)}>{tr('plus.privacy')}</button>
-        {!STANDALONE && [...GUIDES_421, ...GUIDES_MORE].map(([href, label]) => <a key={href} className="link small-link" href={href}>{typeof label === 'function' ? label() : label}</a>)}
+        {!STANDALONE && [...GUIDES_421, ...GUIDES_MORE].map(([href, label]) => <a key={href} className="link small-link" href={href}>{typeof label === 'function' ? label() : tr(label as MessageKey)}</a>)}
       </div>
     </Sheet>
   );
 }
+
+const SOCIALS: [string, string][] = [
+  ['https://www.tiktok.com/@421online.com', 'TikTok'],
+  ['https://www.instagram.com/421diceonline', 'Instagram'],
+  ['https://x.com/421onlinegame', 'X'],
+];
 
 /** Menu « Plus » et ses fiches (profil, défis du jour, parrainage, Discord), par-dessus l'écran en cours. */
 export function NavSheets({ sheet, setSheet, a, pa, settings, onChangeSettings, discord, displayName, avatar, screen = 'autre' }: {
