@@ -3469,7 +3469,11 @@ span.cfn-hab { cursor: default; }
 /* Bac 3D */
 .cfn-trayzone { position: relative; flex: 1 1 auto; min-height: 110px; width: calc(100% - 24px) !important; margin-top: 8px !important; border-radius: 12px; overflow: hidden; background: #3f2512; box-shadow: inset 0 0 0 4px #6b4022, 0 12px 20px rgba(0,0,0,.5); }
 /* Ma zone */
-.cfn-me { flex: none; display: flex; flex-direction: column; gap: 6px; padding: 6px 10px max(10px, var(--sab, env(safe-area-inset-bottom))); }
+.cfn-me { flex: 0 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 6px; padding: 6px 10px max(10px, var(--sab, env(safe-area-inset-bottom))); }
+/* Écran trop court : c'est la main qui cède un peu de hauteur, JAMAIS les boutons d'action (Lancer, Relancer,
+   M'arrêter) — en 0.63 la main grandie les poussait sous la barre du bas (« plus de bouton pour relancer »). */
+.cfn-me > * { flex: none; }
+.cfn-me > .cfn-hand-wrap { flex: 0 1 auto; min-height: 0; overflow: hidden; }
 .cfn-count-row { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 24px; min-width: 0; }
 .cfn-count { flex: none; display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 999px; background: rgba(241,204,125,.16); border: 1px solid rgba(241,204,125,.5); font: 700 11.5px/1 Barlow, sans-serif; color: #f6dfa6; }
 .cfn-count i { width: 9px; height: 9px; border-radius: 50%; background: #f1cc7d; box-shadow: 0 0 6px #f1cc7d; }
@@ -3659,6 +3663,22 @@ span.cfn-hab { cursor: default; }
   .cfn-act { height: 44px; } .cfn-actions { min-height: 44px; }
   .cfn-bar { padding: 5px 9px; }
   .cfn-count-row { min-height: 20px; }
+}
+/* Téléphones courts (barre d'adresse + barre du bas) : tout se resserre pour que la main ET les boutons tiennent. */
+@media (max-height: 620px) {
+  .cfn-top { padding-top: max(4px, env(safe-area-inset-top)); }
+  .cfn-pboxes { padding-top: 4px; }
+  .cfn-pbox { padding-top: 5px; padding-bottom: 5px; gap: 2px; }
+  .cfn-banner { height: 34px; margin-top: 5px !important; } .cfn-banner b { font-size: 17px; }
+  .cfn-trayzone { min-height: 84px; margin-top: 5px !important; }
+  .cfn-me { gap: 4px; padding-top: 4px; padding-bottom: max(6px, var(--sab, env(safe-area-inset-bottom))); }
+  .cfn-hand { padding-top: 8px; }
+  .cfn-hand .cfn-hc, .cfn-hand.small .cfn-hc { width: 76px; height: 108px; padding: 4px; }
+  .cfn-hand .cfn-hc .a { height: 36px; }
+  .cfn-hand .cfn-hc .fx { -webkit-line-clamp: 2; font-size: 9.5px; }
+  .cfn-hand .cfn-hc b { font-size: 10px; }
+  .cfn-act { height: 42px; font-size: 17px; } .cfn-actions { min-height: 42px; }
+  .cfn-count-row { min-height: 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .cfn-trap, .cfn-focus, .cfn-ann-big, .cfn-ann-trap, .cfn-ann-comptes, .cfn-reveal-in, .cfn-fiche { animation: none !important; }
@@ -5547,3 +5567,6 @@ button.mode-chip { cursor: pointer; }
 }
 /* Le bandeau du jackpot allonge le menu du 421 : la vitrine 3D garde sa hauteur au lieu de se tasser. */
 .classic-menu:has(.jp-banner) .h2-main > .h2-hero { flex-shrink: 0; }
+
+/* « Jouer avec … » toujours visible en bas de la fenêtre « Contre l'ordinateur » (avant : il fallait défiler pour le trouver). */
+.cf-sticky-go { position: sticky; bottom: 0; z-index: 2; box-shadow: 0 -10px 18px 6px #1e1233, 0 6px 0 rgba(0,0,0,.3); }

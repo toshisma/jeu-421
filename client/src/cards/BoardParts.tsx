@@ -620,7 +620,11 @@ function ParamChooser({ k, v, cardId, opts, chosen, onPick, liveDice }: { k: Par
   // Dés pas encore à jour à l'écran (animations en cours) : on prend les vrais (Sam : « il n'y a pas les numéros »).
   const shown = who.r.dice;
   const live = liveDice?.(who.id);
-  const diceOf = shown.some((x) => !x) && live && live.every((x) => x > 0) ? live : shown;
+  // Toujours les VRAIS dés quand on les a : l'écran peut montrer des dés d'avant l'animation (6-2-1 proposé
+  // alors qu'on a 4-3-2), et le joueur choisirait un dé qui n'existe plus.
+  const diceOf = live && live.length === shown.length && live.every((x) => x > 0) ? live : shown;
+  const meLive = liveDice?.(me.id);
+  const myDice = meLive && meLive.length === me.r.dice.length && meLive.every((x) => x > 0) ? meLive : me.r.dice;
   const question = k === 'die' && cardId === 'de-sous-table' && target
     ? (target.id === me.id ? tr('cf.boardparts.quel_de_vos_des_relancer') : tr('cf.boardparts.quel_de_de_relancer', { name: target.name }))
     : paramQuestion(k, cardId);
@@ -635,7 +639,7 @@ function ParamChooser({ k, v, cardId, opts, chosen, onPick, liveDice }: { k: Par
           switch (k) {
             case 'target': return <button key={x} className={cls} disabled={off(x)} onClick={() => onPick(k, x)}>{nameIn(v, String(x))}</button>;
             case 'die': return <button key={x} className={`die ${cls}`} disabled={off(x)} onClick={() => onPick(k, x)} aria-label={tr('cf.boardparts.de', { a: Number(x) + 1, b: diceOf[Number(x)] })}><Pip v={diceOf[Number(x)]} size={36} /></button>;
-            case 'delta': return <button key={x} className={cls} disabled={off(x)} onClick={() => onPick(k, x)}>{Number(x) > 0 ? '+1' : '−1'} <small>({me.r.dice[chosen.die ?? 0]} → {me.r.dice[chosen.die ?? 0] + Number(x)})</small></button>;
+            case 'delta': return <button key={x} className={cls} disabled={off(x)} onClick={() => onPick(k, x)}>{Number(x) > 0 ? '+1' : '−1'} <small>({myDice[chosen.die ?? 0]} → {myDice[chosen.die ?? 0] + Number(x)})</small></button>;
             case 'face': return <button key={x} className={`die ${cls}`} disabled={off(x)} onClick={() => onPick(k, x)} aria-label={tr('cf.boardparts.face', { x: x })}><Pip v={Number(x)} size={32} /></button>;
             case 'trap': {
               const t = v.traps.find((y) => y.uid === x);

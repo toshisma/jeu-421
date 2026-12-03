@@ -709,7 +709,7 @@ function BotSheet({ st, acc, starting, onClose, onStart, onAccount }: { st: CfSt
       </div>
       <p className="cf-sheet-note">{acc ? (left > 0 ? tr('cf.mode.capsules_par_partie_terminee_encore_', { vsBot: CAPSULES.vsBot, left: left }) : tr('cf.mode.plafond_de_capsules_contre_l_ordinat'))
         : <>{tr('cf.mode.partie_d_essai_des_pieces_pas')}<button className="cf-link" onClick={onAccount}>{tr('cf.collection.creer_un_compte')}</button>{tr('cf.mode.pour_gagner_des_capsules')}</>}</p>
-      <button className="cf-btn gold big" disabled={starting || !chosen} onClick={() => chosen && onStart(level, chosen.id, opp)}>{starting ? tr('cf.mode.preparation') : chosen ? tr('cf.mode.jouer_avec', { name: chosen.name }) : tr('cf.boardparts.jouer')}</button>
+      <button className="cf-btn gold big cf-sticky-go" disabled={starting || !chosen} onClick={() => chosen && onStart(level, chosen.id, opp)}>{starting ? tr('cf.mode.preparation') : chosen ? tr('cf.mode.jouer_avec', { name: chosen.name }) : tr('cf.boardparts.jouer')}</button>
     </Sheet>
   );
 }
