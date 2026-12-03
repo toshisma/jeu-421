@@ -7,6 +7,11 @@
 export interface ChangelogEntry { version: string; date: string; title: string; items: string[] }
 
 export const CHANGELOG: ChangelogEntry[] = [
+  { version: '0.67', date: '2026-12-03T10:15:00+01:00', title: 'Des dés qu’on ne confond plus', items: [
+    'Les couleurs des dés ressortent enfin dans le bac : sous la lampe, beaucoup paraissaient presque blancs. Chaque dé a maintenant sa teinte bien à lui.',
+    'Les dés qui se ressemblaient ont été retravaillés : Givre (bleu glace), Diamant (éclats de toutes les couleurs), Flocon, Péket, Fève, Opale, Champagne, Perce-neige, Cerisier, Craie, Lavande, Menthe, Jade et quelques autres.',
+    'Le dé de l’arrivage de décembre s’appelle désormais « Frimas » (bleu nuit pailleté de flocons) : il ne se confond plus avec le dé « Givre » des sacs de dés. Ceux qui l’ont acheté le gardent.',
+  ] },
   { version: '0.66', date: '2026-12-02T18:05:00+01:00', title: 'Le Jackpot du 421', items: [
     'Nouveau : le Jackpot du 421 ! Une cagnotte de pièces offerte par la maison, qui grossit à chaque partie de 421 jouée avec un compte, sans plafond.',
     'Pour la remporter, réussissez la condition du moment pendant une partie de 421 en ligne (pour commencer : trois as au premier lancer). La condition change à chaque gagnant.',

@@ -44,29 +44,29 @@ const d = (id: string, name: string, rarity: Rarity, body: string, body2: string
 
 export const COLLECTION: CollectionDie[] = [
   // --- Communs ---
-  d('craie', 'Craie', 'commun', '#f6f4ee', '#dedad0', '#1d3c8f', { flavor: 'Celle qui sert à noter les tournées sur l’ardoise.' }),
+  d('craie', 'Craie', 'commun', '#c4c0b6', '#a19d92', '#14286a', { flavor: 'Celle qui sert à noter les tournées sur l’ardoise.' }),
   d('ardoise', 'Ardoise', 'commun', '#434c53', '#2b3237', '#f4efe4', { roughness: 0.55, clearcoat: 0.3, flavor: 'Le menu du jour, sans le plat.' }),
   d('brique', 'Brique', 'commun', '#b5523b', '#8c3a28', '#fff6e6', { roughness: 0.5, clearcoat: 0.3, flavor: 'Comme les façades d’Outremeuse.' }),
-  d('menthe', 'Menthe à l’eau', 'commun', '#a4e3c8', '#74c5a5', '#0c3527', { flavor: 'Pour ceux qui conduisent.' }),
-  d('moutarde', 'Moutarde', 'commun', '#e8b53a', '#bf8c1a', '#271903', { flavor: 'Elle monte au nez quand on perd.' }),
-  d('lavande', 'Lavande', 'commun', '#bcabe8', '#9682d1', '#24124a', { flavor: 'Doux comme un dimanche matin.' }),
-  d('pistache', 'Pistache', 'commun', '#cde193', '#a6c163', '#253309', { flavor: 'Toujours une coque au fond du bol.' }),
-  d('corail', 'Corail', 'commun', '#ff907a', '#e56852', '#340a04', { flavor: 'Un air de vacances au comptoir.' }),
-  d('sable', 'Sable', 'commun', '#ead9b4', '#cfb98c', '#33230b', { flavor: 'Plage de la Boverie, version dé.' }),
+  d('menthe', 'Menthe à l’eau', 'commun', '#5fd3aa', '#36a982', '#06281c', { flavor: 'Pour ceux qui conduisent.' }),
+  d('moutarde', 'Moutarde', 'commun', '#c9961a', '#a87a14', '#1c1102', { flavor: 'Elle monte au nez quand on perd.' }),
+  d('lavande', 'Lavande', 'commun', '#a58ae6', '#8a6fd4', '#12062a', { flavor: 'Doux comme un dimanche matin.' }),
+  d('pistache', 'Pistache', 'commun', '#b0d260', '#87ad38', '#1d2a05', { flavor: 'Toujours une coque au fond du bol.' }),
+  d('corail', 'Corail', 'commun', '#ff7650', '#e0522c', '#2a0802', { flavor: 'Un air de vacances au comptoir.' }),
+  d('sable', 'Sable', 'commun', '#e2c088', '#c39c5e', '#2a1c08', { flavor: 'Plage de la Boverie, version dé.' }),
   d('cerise', 'Cerise', 'commun', '#8e1b3a', '#5f0f26', '#ffe6ec', { clearcoat: 0.9, flavor: 'Comme sur le gâteau.' }),
   // --- Rares ---
   d('marbre-vert', 'Marbre vert', 'rare', '#2f6b55', '#1d4a3a', '#fbf8ef', { accent: '#cfeee0', pattern: 'marbre', roughness: 0.15, clearcoat: 1, flavor: 'Taillé dans un ancien comptoir.' }),
   d('paillettes', 'Paillettes', 'rare', '#2a2f6b', '#161a45', '#ffffff', { accent: '#d6deff', pattern: 'paillettes', clearcoat: 1, flavor: 'Sorti tout droit du carnaval.' }),
-  d('chene', 'Vieux chêne', 'rare', '#c99560', '#a3713f', '#150b03', { accent: '#5e3b1d', pattern: 'bois', roughness: 0.55, clearcoat: 0.2, flavor: 'Le bois du bac de grand-père.' }),
-  d('transat', 'Transat', 'rare', '#f6f1e6', '#e6dfd0', '#b3201a', { accent: '#2a78c2', pattern: 'rayures', flavor: 'Rayé comme une chaise de plage.' }),
+  d('chene', 'Vieux chêne', 'rare', '#9a6434', '#6e4320', '#fff1d8', { accent: '#3e2410', pattern: 'bois', roughness: 0.55, clearcoat: 0.2, flavor: 'Le bois du bac de grand-père.' }),
+  d('transat', 'Transat', 'rare', '#fbf6ea', '#ece4d2', '#b3201a', { accent: '#1f63b8', pattern: 'rayures', flavor: 'Rayé comme une chaise de plage.' }),
   d('tortue', 'Écaille', 'rare', '#6b3a17', '#3c1f0a', '#fff0d2', { accent: '#c58a3e', pattern: 'ecaille', clearcoat: 1, roughness: 0.15, flavor: 'Comme les lunettes du patron.' }),
   d('grenat', 'Grenat', 'rare', '#7a1023', '#4a0814', '#f2c75c', { clearcoat: 1, roughness: 0.12, metalness: 0.15, flavor: 'Une pierre de la couronne, paraît-il.' }),
   d('crepuscule', 'Crépuscule', 'rare', '#b8401f', '#6e1a4a', '#fff4e0', { accent: '#6e1a4a', pattern: 'degrade', clearcoat: 0.9, flavor: 'L’heure de la dernière tournée.' }),
   // --- Épiques ---
   d('galaxie', 'Galaxie', 'epique', '#1d1846', '#07051a', '#ffffff', { accent: '#a8b8ff', pattern: 'galaxie', clearcoat: 1, roughness: 0.1, flavor: 'Des étoiles plein le bac.' }),
   d('lave', 'Coulée de lave', 'epique', '#1c100c', '#0a0504', '#ffd27a', { accent: '#ff6a1a', pattern: 'craquele', glow: true, roughness: 0.6, clearcoat: 0.2, flavor: 'Chaud devant !' }),
-  d('nacre', 'Nacre', 'epique', '#f3eff9', '#d8d0ea', '#2f1f63', { accent: '#bfe6f0', pattern: 'nacre', iridescence: 1, clearcoat: 1, roughness: 0.08, flavor: 'Tirée d’une huître de Zeebrugge.' }),
-  d('givre', 'Givre', 'epique', '#e2f5ff', '#a9d6f2', '#0b3560', { accent: '#ffffff', pattern: 'craquele', clearcoat: 1, roughness: 0.05, flavor: 'Il fait froid sur la terrasse.' }),
+  d('nacre', 'Nacre', 'epique', '#efc6e3', '#c39ad8', '#2f1f63', { accent: '#9fe0ef', pattern: 'nacre', iridescence: 1, clearcoat: 1, roughness: 0.08, flavor: 'Tirée d’une huître de Zeebrugge.' }),
+  d('givre', 'Givre', 'epique', '#5cc8e0', '#1f8fb0', '#062a3a', { accent: '#ffffff', pattern: 'craquele', clearcoat: 1, roughness: 0.05, flavor: 'Il fait froid sur la terrasse.' }),
   d('malachite', 'Malachite', 'epique', '#1f7a52', '#0e4a30', '#ffffff', { accent: '#8ae0b5', pattern: 'marbre', clearcoat: 1, roughness: 0.1, flavor: 'Une pierre qui porte chance.' }),
   // --- Légendaires ---
   d('perron', 'Perron d’or', 'legendaire', '#f3d47a', '#b8892c', '#5a0a0a', { accent: '#fff1b8', pattern: 'filigrane', metalness: 0.85, roughness: 0.22, clearcoat: 0.5, flavor: 'Le symbole de Liège, en or massif.' }),
@@ -88,7 +88,7 @@ export const INVITE_SET_GAMES = 3;
 export const INVITE_DICE: CollectionDie[] = [
   { id: 'dl-dragon-braise', name: 'Dragon de braise', rarity: 'legendaire', body: '#1a0d0a', body2: '#5a1408', pip: '#ffb347', accent: '#ff4d1a', pattern: 'ecaille',
     roughness: 0.25, metalness: 0.35, clearcoat: 1, glow: true, flavor: 'Ses écailles sont encore chaudes. Ne le laissez pas sur le comptoir.' },
-  { id: 'dl-dragon-givre', name: 'Dragon de givre', rarity: 'legendaire', body: '#dff3ff', body2: '#6fb3e0', pip: '#0b2a5c', accent: '#2e7fd1', pattern: 'ecaille',
+  { id: 'dl-dragon-givre', name: 'Dragon de givre', rarity: 'legendaire', body: '#b9c4ff', body2: '#6f7fe0', pip: '#0d1450', accent: '#2e7fd1', pattern: 'ecaille',
     roughness: 0.1, metalness: 0.2, clearcoat: 1, iridescence: 0.8, flavor: 'Né dans le blizzard, il glace les verres qu’il effleure.' },
   { id: 'dl-loup-nord', name: 'Loup du Grand Nord', rarity: 'legendaire', body: '#2f3a44', body2: '#1a232b', pip: '#f4f8fb', accent: '#9fd8ff', pattern: 'craquele',
     roughness: 0.4, metalness: 0.15, clearcoat: 0.8, glow: true, flavor: 'L’hiver vient toujours avant la tournée suivante.' },
@@ -157,10 +157,10 @@ export const SERIES: SeriesDef[] = [
 
 const MONTHS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const SEASON_LOOKS: [string, string, string, string, DicePattern][] = [
-  ['#e8f4ff', '#b6d4ef', '#0d2f57', '#ffffff', 'paillettes'], // janvier : givre
+  ['#9aa8bf', '#76849c', '#0a1426', '#ffffff', 'paillettes'], // janvier : givre
   ['#5a1030', '#2e0617', '#ffd0e0', '#ff7aa8', 'nacre'],
   ['#2f7a4a', '#174d2c', '#fff7d6', '#b8f0c8', 'marbre'],
-  ['#ffe6f0', '#f2b6cf', '#5a1030', '#ffffff', 'paillettes'],
+  ['#8fd16a', '#5aa83a', '#173a0c', '#ffffff', 'paillettes'],
   ['#ffd75e', '#e0a91a', '#3a2300', '#fff4c0', 'filigrane'],
   ['#c4451a', '#8a2a10', '#fff1e0', '#8a2a10', 'degrade'],
   ['#1660a8', '#0a3566', '#ffffff', '#7fc8ff', 'rayures'],

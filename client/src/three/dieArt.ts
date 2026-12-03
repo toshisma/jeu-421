@@ -99,7 +99,7 @@ function paintPattern(g: CanvasRenderingContext2D, S: number, a: DieArt, value: 
     case 'marbre': {
       g.strokeStyle = acc; g.lineCap = 'round';
       for (let k = 0; k < 6; k++) {
-        g.globalAlpha = 0.25 + rnd() * 0.35; g.lineWidth = 1 + rnd() * 3.5;
+        g.globalAlpha = 0.45 + rnd() * 0.4; g.lineWidth = 1.5 + rnd() * 3.5;
         g.beginPath();
         let x = rnd() * S, y = 0;
         g.moveTo(x, y);
@@ -109,9 +109,11 @@ function paintPattern(g: CanvasRenderingContext2D, S: number, a: DieArt, value: 
       break;
     }
     case 'paillettes': {
-      for (let k = 0; k < 140; k++) {
-        g.globalAlpha = 0.35 + rnd() * 0.65; g.fillStyle = rnd() < 0.7 ? acc : '#ffffff';
-        const r = 0.6 + rnd() * 1.8; g.beginPath(); g.arc(rnd() * S, rnd() * S, r, 0, Math.PI * 2); g.fill();
+      // Diamant : éclats de toutes les couleurs (feu du diamant) ; Opale : éclats de feu orangés et verts.
+      const fire = a.seed === 'dice-diamant' ? ['#ff4f9a', '#ffc21f', '#2fc8ff', '#5ee05a', '#a46bff'] : a.seed === 'dice-pass-opale' ? [acc, '#3fd6a0', '#ff5fa2'] : null;
+      for (let k = 0; k < (fire ? 170 : 140); k++) {
+        g.globalAlpha = 0.35 + rnd() * 0.65; g.fillStyle = fire ? fire[Math.floor(rnd() * fire.length)] : rnd() < 0.7 ? acc : '#ffffff';
+        const r = fire ? 1.2 + rnd() * 2.6 : 0.6 + rnd() * 1.8; g.beginPath(); g.arc(rnd() * S, rnd() * S, r, 0, Math.PI * 2); g.fill();
       }
       break;
     }

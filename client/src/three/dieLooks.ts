@@ -435,7 +435,7 @@ const RECIPES: Record<string, Recipe> = {
     p.each((u, v, i) => {
       const n = p.fbm(u, v, 3, 5, 1);
       const frosty = smooth(0.45, 0.7, n);
-      p.set(i, mixc(mixc(c.body, c.body2, clamp01(0.5 - (n - 0.5) * 1.5)), [252, 254, 255], frosty * 0.55));
+      p.set(i, mixc(mixc(c.body, c.body2, clamp01(0.5 - (n - 0.5) * 1.5)), [252, 254, 255], frosty * 0.3));
       p.rough[i] = 80 + frosty * 140;
       p.height[i] = frosty * 0.25;
     });

@@ -431,6 +431,9 @@ export class TrayScene {
         m.emissiveMap = f.emissive;
         m.emissiveIntensity = 1;
         m.envMapIntensity = fin.env;
+        // Sous la lampe, les couleurs claires sortaient presque blanches (pastels, glace, nacre…) : un léger
+        // voile garde la teinte de chaque dé lisible ; le blanc reste blanc.
+        m.color.setScalar(DICE_TINT);
         setDiceFx(d.fx[j], f.fx, look, this.quality === 'haute');
         m.needsUpdate = true;
       });
@@ -1172,6 +1175,9 @@ export class TrayScene {
  * Fini de surface selon la matière du dé : le bois est mat et satiné, le marbre et la nacre
  * vernis et brillants, le métal reflète la pièce, les résines ont un vernis franc.
  */
+/** Atténuation de la couleur peinte des dés (1 = telle quelle). */
+const DICE_TINT = 0.35;
+
 export function diceFinish(st: DiceItem) {
   const metal = st.metalness > 0.5;
   const p = st.pattern;
