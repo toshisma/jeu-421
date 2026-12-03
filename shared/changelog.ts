@@ -7,6 +7,11 @@
 export interface ChangelogEntry { version: string; date: string; title: string; items: string[] }
 
 export const CHANGELOG: ChangelogEntry[] = [
+  { version: '0.68', date: '2026-12-03T21:30:00+01:00', title: 'Coups Fourrés : les boutons toujours à portée', items: [
+    'Coups Fourrés sur téléphone : les boutons « Lancer les dés », « Relancer » et « M’arrêter » pouvaient disparaître sous la barre du bas sur les écrans un peu courts. Ils restent maintenant toujours visibles ; tout se resserre (cartes un peu plus petites) pour laisser la place.',
+    'Quand une carte demande de choisir un dé, ce sont toujours vos vrais dés qui sont proposés (avant, l’écran pouvait montrer les dés d’avant l’animation).',
+    'Contre l’ordinateur : le bouton « Jouer avec … » reste en bas de la fenêtre, plus besoin de défiler pour le trouver.',
+  ] },
   { version: '0.67', date: '2026-12-03T10:15:00+01:00', title: 'Des dés qu’on ne confond plus', items: [
     'Les couleurs des dés ressortent enfin dans le bac : sous la lampe, beaucoup paraissaient presque blancs. Chaque dé a maintenant sa teinte bien à lui.',
     'Les dés qui se ressemblaient ont été retravaillés : Givre (bleu glace), Diamant (éclats de toutes les couleurs), Flocon, Péket, Fève, Opale, Champagne, Perce-neige, Cerisier, Craie, Lavande, Menthe, Jade et quelques autres.',
