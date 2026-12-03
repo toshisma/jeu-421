@@ -37,7 +37,7 @@ function slide(s, i, n) {
     ${s.dice?.length ? `<div class="dice">${s.dice.map(die).join('')}</div>` : ''}
     ${s.big ? `<div class="big">${esc(s.big)}</div>` : ''}
     ${s.body ? `<p>${esc(s.body)}</p>` : ''}
-    <div class="foot">${i === n - 1 ? 'Joue gratuitement sur 421online.com' : n > 1 ? `${i + 1}/${n}  ·  glisse →` : 'Joue gratuitement sur 421online.com'}</div>
+    <div class="foot">${i === n - 1 ? 'Jeu gratuit sur 421online.com' : n > 1 ? `${i + 1}/${n}  ·  glisse →` : 'Jeu gratuit sur 421online.com'}</div>
   </section>`;
 }
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>

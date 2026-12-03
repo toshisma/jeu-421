@@ -1,5 +1,5 @@
 /** Scénarios des vidéos courtes (textes en français, tutoiement des réseaux). Valeurs des dés imposées. */
-const end = (at, a = 'Gratuit, sans inscription', b = 'Entre amis ou contre l’ordinateur') => [
+const end = (at, a = 'Jeu gratuit, sans argent', b = 'Entre amis ou contre l’ordinateur') => [
   { at, do: 'text', args: ['top', ''] }, { at, do: 'text', args: ['mid', ''] }, { at, do: 'text', args: ['bot', ''] },
   { at, do: 'end', args: [a, b] },
 ];
@@ -7,7 +7,7 @@ export const SCENARIOS = {
   '421': {
     duration: 15,
     timeline: [
-      { at: 0, do: 'text', args: ['top', 'Le 4-2-1 en 3 lancers.<br>Pari tenu ?'] },
+      { at: 0, do: 'text', args: ['top', 'Le 4-2-1 en 3 lancers.<br>Tu y crois ?'] },
       { at: 0.4, do: 'roll', args: [[6, 2, 3], [false, false, false], 11] },
       { at: 3.0, do: 'text', args: ['bot', 'Je garde le 2…'] },
       { at: 3.4, do: 'roll', args: [[4, 2, 5], [false, true, false], 22] },
@@ -38,7 +38,7 @@ export const SCENARIOS = {
       { at: 3.2, do: 'text', args: ['bot', 'Paire de 6… et un lancer restant'] },
       { at: 6.5, do: 'text', args: ['bot', ''] },
       { at: 6.5, do: 'text', args: ['mid', 'Réponds en<br>commentaire'] },
-      ...end(9.5, 'Viens trancher en jouant', 'Gratuit, sans inscription'),
+      ...end(9.5, 'Viens trancher en jouant', 'Jeu gratuit, sans argent'),
     ],
   },
   'nenette': {
