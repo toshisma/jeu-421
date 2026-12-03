@@ -428,7 +428,9 @@ export function evalPlayer(s: Pick<CfState, 'values'> & { commande?: string | nu
   if (combo.kind === 'brelan' && s.commande === 'brelans') value += 2;
   if (combo.kind === 'brelan' && p.habitues.some((h) => h.id === 'joueur-belote')) value += BELOTE_BONUS;
   if (combo.kind === '421' && s.commande === '421') value = 10;
-  if (combo.kind === '421' && p.r.faux421) value = 2;
+  // Faux 4-2-1 : il ne vaut que 2 ET il perd contre un vrai 4-2-1 (avant, à rang égal, il faisait
+  // « égalité » : un joueur avec le seul vrai 4-2-1 de la table ne gagnait pas la manche).
+  if (combo.kind === '421' && p.r.faux421) return { combo, value: 2, rank: combo.rank - 0.5 };
   return { combo, value, rank: combo.rank };
 }
 
@@ -595,10 +597,10 @@ function endTurn(c: Ctx, p: CfPlayer) {
   else startLastword(c);
 }
 
-/** Classement courant de la manche : du plus mauvais au meilleur (à égalité, celui qui a joué en dernier d'abord). */
+/** Classement courant de la manche : du plus mauvais au meilleur (à égalité : plus de lancers d'abord, puis celui qui a joué en dernier). */
 export function standing(s: CfState): string[] {
   const idx = (id: string) => s.order.indexOf(id);
-  return [...s.order].sort((a, b) => (evalPlayer(s, pl(s, a)).rank - evalPlayer(s, pl(s, b)).rank) || (idx(b) - idx(a)));
+  return [...s.order].sort((a, b) => (evalPlayer(s, pl(s, a)).rank - evalPlayer(s, pl(s, b)).rank) || (pl(s, b).r.throwsUsed - pl(s, a).r.throwsUsed) || (idx(b) - idx(a)));
 }
 
 function startLastword(c: Ctx) {
@@ -634,16 +636,17 @@ function settle(c: Ctx) {
   const s = c.s;
   for (const id of s.order) finalTraps(c, pl(s, id));
   const ev: Record<string, Eval> = {};
+  // Égalité (décembre 2026, choix de Sam) : départage comme au bistrot. Entre ex aequo, celui qui a fait
+  // sa combinaison en MOINS de lancers l'emporte ; encore égal, le premier à avoir joué. Plus de manche « pour rien ».
+  const better = (a: string, b: string) => (ev[a].rank - ev[b].rank) || (pl(s, b).r.throwsUsed - pl(s, a).r.throwsUsed) || (s.order.indexOf(b) - s.order.indexOf(a));
   const bestOf = () => {
     for (const id of s.order) ev[id] = evalPlayer(s, pl(s, id));
     let b = s.order[0];
-    for (const id of s.order) if (ev[id].rank > ev[b].rank) b = id;
+    for (const id of s.order) if (better(id, b) > 0) b = id;
     return b;
   };
   for (let guard = 0; guard < 4; guard++) {
     const b = bestOf();
-    // Égalité en tête : personne ne « devrait gagner », Le coup de la nénette ne se déclenche pas.
-    if (s.order.filter((id) => ev[id].rank === ev[b].rank).length > 1) break;
     const ranks = Object.fromEntries(s.order.map((id) => [id, ev[id].rank]));
     if (!nenetteTrap(c, pl(s, b), ranks)) break;
   }
@@ -651,18 +654,25 @@ function settle(c: Ctx) {
   const combos: RoundSummary['combos'] = {};
   for (const id of s.order) combos[id] = { dice: [...pl(s, id).r.dice], label: ev[id].combo.label, value: ev[id].value };
 
-  // Égalité pour la meilleure ou pour la plus mauvaise place : personne ne donne (comme l'égalité parfaite en duel).
   let best = s.order[0];
   let worst = s.order[0];
   for (const id of s.order) {
-    if (ev[id].rank > ev[best].rank) best = id;
-    if (ev[id].rank < ev[worst].rank) worst = id;
+    if (better(id, best) > 0) best = id;
+    if (better(id, worst) < 0) worst = id;
   }
-  const tiedBest = s.order.filter((id) => ev[id].rank === ev[best].rank).length > 1;
-  const tiedWorst = s.order.filter((id) => ev[id].rank === ev[worst].rank).length > 1;
+  const tieNote = (id: string, top: boolean): string | null => {
+    const tied = s.order.filter((x) => x !== id && ev[x].rank === ev[id].rank);
+    if (!tied.length) return null;
+    const p = pl(s, id);
+    const fewer = tied.every((x) => pl(s, x).r.throwsUsed !== p.r.throwsUsed);
+    return top
+      ? (fewer ? `Égalité départagée : ${p.name} l’a fait en moins de lancers.` : `Égalité départagée : ${p.name} a joué en premier.`)
+      : (fewer ? `Égalité départagée : ${p.name} a pris le plus de lancers.` : `Égalité départagée : ${p.name} a joué en dernier.`);
+  };
+  for (const note of [tieNote(best, true), tieNote(worst, false)]) if (note) emit(c, { kind: 'effet', text: note });
   let summary: RoundSummary;
-  if (tiedBest || tiedWorst) {
-    const text = ev[best].rank === ev[worst].rank ? 'Égalité parfaite : personne ne donne de jetons.' : `Égalité pour la ${tiedBest ? 'meilleure' : 'plus mauvaise'} combinaison : personne ne donne de jetons.`;
+  if (best === worst) {
+    const text = 'Égalité parfaite : personne ne donne de jetons.';
     summary = { round: s.round, winner: null, loser: null, amount: 0, reversed: false, combos, text };
     emit(c, { kind: 'comptes', text: summary.text });
     s.prevLoser = null;

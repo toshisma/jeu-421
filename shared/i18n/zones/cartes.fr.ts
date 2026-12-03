@@ -536,7 +536,7 @@ export const cartesFr = {
   "cf.info.l_autre_joueur": "L’autre joueur",
   "cf.info.joue_a_son_tour_en_voyant": " joue à son tour, en voyant le résultat du meneur.",
   "cf.info.les_combinaisons_sont_sur_la_table": " : les combinaisons sont sur la table ; celui qui perd peut jouer une carte « Dernier mot », l’autre peut répondre, jusqu’à ce que les deux passent.",
-  "cf.info.le_gagnant_donne_au_perdant_autant": " : le gagnant donne au perdant autant de jetons que vaut sa combinaison, cartes comprises. Égalité parfaite : rien.",
+  "cf.info.le_gagnant_donne_au_perdant_autant": " : le gagnant donne au perdant autant de jetons que vaut sa combinaison, cartes comprises. Égalité : celui qui l’a fait en moins de lancers l’emporte, sinon le premier à avoir joué.",
   "cf.info.fin_de_manche": "Fin de manche",
   "cf.info.le_perdant_mene_la_manche_suivante": " : le perdant mène la manche suivante.",
   "cf.info.au_debut_de_chaque_manche_une": " : au début de chaque manche, une règle bonus est tirée au hasard, la même pour tous et pour cette manche seulement (par exemple « Les brelans valent 2 de plus » ou « Un lancer de plus pour tout le monde »). Elle est écrite en haut de l’écran.",

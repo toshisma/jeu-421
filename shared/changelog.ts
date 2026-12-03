@@ -7,6 +7,10 @@
 export interface ChangelogEntry { version: string; date: string; title: string; items: string[] }
 
 export const CHANGELOG: ChangelogEntry[] = [
+  { version: '0.70', date: '2026-12-03T23:00:00+01:00', title: 'Coups Fourrés : plus d’égalité « pour rien »', items: [
+    'Égalités : quand deux joueurs ont la même combinaison, celui qui l’a faite en moins de lancers gagne la manche ; sinon, le premier à avoir joué. Une manche ne se termine plus sans que personne ne donne.',
+    'Correction : un 4-2-1 touché par le piège « Faux 4-2-1 » perd désormais contre un vrai 4-2-1 (il faisait « égalité » à tort).',
+  ] },
   { version: '0.69', date: '2026-12-03T22:30:00+01:00', title: 'Vos idées : titre perso, ralenti au choix, achat confirmé', items: [
     'Titre personnalisé : avec un compte, proposez votre propre titre (Plus → Profil et succès). Il est vérifié par l’équipe, puis affiché sous votre pseudo ; vous êtes prévenu de la décision.',
     'Réglages : le ralenti et le gros plan sur le 4-2-1 et les trois as peuvent maintenant être coupés (« Ralenti sur les gros coups »).',

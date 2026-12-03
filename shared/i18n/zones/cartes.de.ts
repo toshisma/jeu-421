@@ -533,7 +533,7 @@ export const cartesDe: Record<string, string> = {
   "cf.info.l_autre_joueur": "Der andere Spieler",
   "cf.info.joue_a_son_tour_en_voyant": " spielt danach und sieht das Ergebnis des Anführers.",
   "cf.info.les_combinaisons_sont_sur_la_table": ": Die Kombinationen liegen auf dem Tisch; wer verliert, darf eine „Letztes Wort“-Karte spielen, der andere kann antworten, bis beide passen.",
-  "cf.info.le_gagnant_donne_au_perdant_autant": ": Der Gewinner gibt dem Verlierer so viele Jetons, wie seine Kombination wert ist, Karten inklusive. Perfekter Gleichstand: nichts.",
+  "cf.info.le_gagnant_donne_au_perdant_autant": ": Der Gewinner gibt dem Verlierer so viele Jetons, wie seine Kombination wert ist, Karten inklusive. Gleichstand: Wer es mit weniger Würfen geschafft hat, gewinnt, sonst wer zuerst gespielt hat.",
   "cf.info.fin_de_manche": "Rundenende",
   "cf.info.le_perdant_mene_la_manche_suivante": ": Der Verlierer führt die nächste Runde an.",
   "cf.info.au_debut_de_chaque_manche_une": ": Zu Beginn jeder Runde wird zufällig eine Bonusregel gezogen, für alle gleich und nur für diese Runde (z. B. „Drillinge zählen 2 mehr“ oder „Ein Wurf mehr für alle“). Sie steht oben auf dem Bildschirm.",

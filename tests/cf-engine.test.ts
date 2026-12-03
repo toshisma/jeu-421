@@ -108,12 +108,35 @@ describe('Coups Fourrés : déroulé', () => {
     const t = setup(2, 5);
     s = quickRound(t.s, t.L, t.O, [6, 3, 2], [2, 2, 1]);
     expect(P(s, t.O).tokens).toBe(13);
-    // égalité parfaite
+    // égalité (même combinaison, même nombre de lancers) : le premier à avoir joué gagne la manche
     const u = setup(2, 6);
     s = quickRound(u.s, u.L, u.O, [6, 3, 2], [2, 3, 6]);
-    expect(P(s, u.L).tokens).toBe(11);
-    expect(P(s, u.O).tokens).toBe(11);
-    expect(s.order[0]).toBe(u.L); // égalité : même meneur
+    expect(P(s, u.L).tokens).toBe(10);
+    expect(P(s, u.O).tokens).toBe(12);
+    expect(lastEvents.some((e) => /Égalité départagée/.test(e.text))).toBe(true);
+    // égalité : celui qui l'a fait en moins de lancers gagne, même s'il a joué en second
+    const w = setup(2, 7);
+    s = act(w.s, w.L, roll(), [5, 5, 3]);
+    s = act(s, w.L, roll([true, true, false]), [6]);
+    s = act(s, w.L, stop);
+    s = act(s, w.O, roll(), [6, 5, 5]);
+    if (s.phase === 'turn' && waitingFor(s)[0] === w.O) s = act(s, w.O, stop);
+    expect(P(s, w.O).tokens).toBeLessThan(11);
+    expect(P(s, w.L).tokens).toBeGreaterThan(11);
+  });
+
+  it('Faux 4-2-1 : un vrai 4-2-1 bat deux 4-2-1 piégés à 3 joueurs', () => {
+    let { s, L, O } = setup(3, 8);
+    const T = s.order[2];
+    trap(s, T, L, 'faux-421');
+    trap(s, T, O, 'faux-421');
+    s = act(s, L, roll(), [4, 2, 1]);
+    if (s.phase === 'turn' && waitingFor(s)[0] === L) s = act(s, L, stop);
+    s = act(s, O, roll(), [4, 2, 1]);
+    if (s.phase === 'turn' && waitingFor(s)[0] === O) s = act(s, O, stop);
+    s = act(s, T, roll(), [4, 2, 1]);
+    while (s.phase !== 'turn' || s.round === 1) { const w2 = waitingFor(s)[0]; if (!w2) break; const d = defaultAction(s, w2); if (!d) break; s = act(s, w2, d); }
+    expect(P(s, T).tokens).toBeLessThan(9);
   });
 
   it('fin de partie : le premier à 0 jeton gagne', () => {
@@ -139,9 +162,9 @@ describe('Coups Fourrés : déroulé', () => {
     let { s, L, O } = setup(2, 1, deck);
     expect(P(s, L).deck).toHaveLength(0);
     P(s, O).discard.push({ uid: 'x1', id: 'cul-sec' });
-    s = quickRound(s, L, O, [6, 3, 2], [2, 3, 6]); // égalité : jetons inchangés
-    expect(P(s, L).tokens).toBe(12); // aucune défausse : 1 jeton pour la pioche manquante
-    expect(P(s, O).tokens).toBe(12); // défausse mélangée : 1 jeton
+    s = quickRound(s, L, O, [6, 3, 2], [2, 3, 6]); // égalité départagée : L (premier) donne 1 jeton à O
+    expect(P(s, L).tokens).toBe(11); // 11 - 1 donné + 1 pour la pioche manquante (aucune défausse)
+    expect(P(s, O).tokens).toBe(13); // 11 + 1 reçu + 1 (défausse mélangée)
     expect(P(s, O).hand.some((k) => k.id === 'cul-sec')).toBe(true);
   });
 
@@ -824,13 +847,13 @@ describe('Coups Fourrés : partie libre à 3 ou 4', () => {
     expect(s.traps).toHaveLength(0); // les pièges d'un joueur sorti quittent la table
   });
 
-  it('égalité pour la meilleure combinaison : personne ne donne', () => {
+  it('égalité pour la meilleure combinaison : départagée, le premier à avoir joué donne', () => {
     let { s } = setup(3, 2);
     const [a, b, c] = s.order;
     s = act(s, a, roll(), [6, 6, 6]); s = act(s, a, stop);
     s = act(s, b, roll(), [6, 6, 6]);
     s = act(s, c, roll(), [5, 3, 2]);
-    expect([a, b, c].map((id) => P(s, id).tokens)).toEqual([9, 9, 9]);
+    expect([a, b, c].map((id) => P(s, id).tokens)).toEqual([3, 9, 15]);
   });
 });
 
@@ -1059,16 +1082,15 @@ describe('Coups Fourrés 0.46 : limite des pièges et correctifs', () => {
     expect(legalActions(s, L).some((a) => a.type === 'play' && a.card === g)).toBe(false);
   });
 
-  it('Le coup de la nénette ne se déclenche pas sur une égalité en tête à 3 joueurs', () => {
+  it('Le coup de la nénette vise le gagnant après départage d’une égalité en tête à 3 joueurs', () => {
     let { s } = setup(3, 5);
     const [a, b, c] = s.order;
     trap(s, c, a, 'coup-nenette');
     s = act(s, a, roll(), [6, 3, 2]); s = act(s, a, stop);
     s = act(s, b, roll(), [6, 3, 2]);
     s = act(s, c, roll(), [2, 2, 1]);
-    expect(lastEvents.some((e) => e.kind === 'coup-nenette')).toBe(false);
-    expect(s.traps.map((t) => t.id)).toEqual(['coup-nenette']);
-    expect(s.lastRound?.winner).toBeNull();
+    expect(lastEvents.some((e) => e.kind === 'coup-nenette')).toBe(true);
+    expect(s.lastRound?.winner).toBe(b);
   });
 
   it('0.46 : le Leurre qui revient seul en main ne rapporte rien', () => {

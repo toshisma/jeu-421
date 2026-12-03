@@ -533,7 +533,7 @@ export const cartesNl: Record<string, string> = {
   "cf.info.l_autre_joueur": "De andere speler",
   "cf.info.joue_a_son_tour_en_voyant": " speelt daarna en ziet het resultaat van de leider.",
   "cf.info.les_combinaisons_sont_sur_la_table": ": de combinaties liggen op tafel; wie verliest mag een ‘Laatste Woord’-kaart spelen, de ander kan antwoorden, tot beiden passen.",
-  "cf.info.le_gagnant_donne_au_perdant_autant": ": de winnaar geeft de verliezer zoveel fiches als zijn combinatie waard is, kaarten inbegrepen. Perfect gelijkspel: niets.",
+  "cf.info.le_gagnant_donne_au_perdant_autant": ": de winnaar geeft de verliezer zoveel fiches als zijn combinatie waard is, kaarten inbegrepen. Gelijkspel: wie het in minder worpen deed, wint, anders wie eerst speelde.",
   "cf.info.fin_de_manche": "Einde van de ronde",
   "cf.info.le_perdant_mene_la_manche_suivante": ": de verliezer leidt de volgende ronde.",
   "cf.info.au_debut_de_chaque_manche_une": ": aan het begin van elke ronde wordt willekeurig een bonusregel getrokken, voor iedereen hetzelfde en alleen voor die ronde (bijv. ‘Drie gelijke zijn 2 meer waard’ of ‘Een worp extra voor iedereen’). Hij staat bovenaan het scherm.",

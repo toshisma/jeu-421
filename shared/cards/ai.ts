@@ -188,21 +188,20 @@ function utility(ctx: DiceCtx, i: number, used: number, rankOverride?: number): 
   let pBest = 1, pWorst = 1, lossSum = 0, lossW = 0, gainSum = 0;
   for (const o of ctx.opps) {
     let pBelow: number, lossIfBeat: number;
+    // Égalité de combinaison : départagée par le nombre de lancers, puis par l'ordre de jeu (il a joué avant moi).
+    const tieWon = o.done && rank === o.rank && used < o.p.r.throwsUsed;
     if (o.done) {
-      pBelow = rank > o.rank ? 1 : rank === o.rank ? 0.5 : 0;
+      pBelow = rank > o.rank || tieWon ? 1 : 0;
       lossIfBeat = amount(o.value, o.mods, ctx.mine, iAmNenette);
-      if (rank === o.rank && duel) { pBelow = 0; lossIfBeat = 0; }
     } else {
       const k = Math.max(1, (ctx.leader ? Math.min(3, used) : 3) - o.penalty);
       pBelow = ctx.level === 'fine-fouine' && CF_AI_TUNING.exactBeat ? 1 - pBeat(rank, k) : Math.pow(cdfBelow(rank), k * 1.35);
       lossIfBeat = amount(Math.max(1, avgAbove(rank)), o.mods, ctx.mine, iAmNenette);
     }
     pBest *= pBelow;
-    const pAbove = o.done ? (rank < o.rank ? 1 : 0) : 1 - pBelow;
+    const pAbove = o.done ? (rank < o.rank || (rank === o.rank && !tieWon) ? 1 : 0) : 1 - pBelow;
     pWorst *= pAbove;
     if (pAbove > 0) { lossSum += pAbove * lossIfBeat; lossW += pAbove; }
-    const oTie = o.done && duel && rank === o.rank;
-    if (oTie) { pWorst = 0; }
     gainSum += amount(myVal, ctx.mine, o.mods, false);
   }
   let gain = gainSum / ctx.opps.length;

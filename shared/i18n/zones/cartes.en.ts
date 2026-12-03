@@ -533,7 +533,7 @@ export const cartesEn: Record<string, string> = {
   "cf.info.l_autre_joueur": "The other player",
   "cf.info.joue_a_son_tour_en_voyant": " plays next, seeing the leader’s result.",
   "cf.info.les_combinaisons_sont_sur_la_table": ": combos are on the table; whoever is losing may play a “Last Word” card, the other can respond, until both pass.",
-  "cf.info.le_gagnant_donne_au_perdant_autant": ": the winner gives the loser as many tokens as their combo is worth, cards included. A perfect tie: nothing.",
+  "cf.info.le_gagnant_donne_au_perdant_autant": ": the winner gives the loser as many tokens as their combo is worth, cards included. Tie: whoever did it in fewer rolls wins, otherwise whoever played first.",
   "cf.info.fin_de_manche": "End of round",
   "cf.info.le_perdant_mene_la_manche_suivante": ": the loser leads the next round.",
   "cf.info.au_debut_de_chaque_manche_une": ": at the start of each round, a bonus rule is drawn at random, the same for everyone and for that round only (e.g. “Three of a kind is worth 2 more” or “One extra roll for everyone”). It’s written at the top of the screen.",
