@@ -33,7 +33,7 @@ Le robot de TikTok y a vu un jeu de hasard ou d'argent avec de l'alcool, qui pou
 3. Mettre 421online.com dans la bio dès que TikTok le permet (il faut souvent 1 000 abonnés pour un lien cliquable).
 4. Publier les premières vidéos à la main depuis l'application. Un compte neuf qui ne publie que par une application tierce paraît plus suspect.
 
-## Reprise de TikTok
-TikTok reste en pause jusqu'à ce que Sam confirme que le compte va bien (appel accepté ou avertissement levé). À la reprise :
-- une seule publication par jour pendant les deux premières semaines ;
-- uniquement des vidéos refaites (sans « Pari tenu », carte de fin « Jeu gratuit, sans argent ») et des légendes conformes à ces règles.
+## Reprise de TikTok (3 décembre 2026, accord de Sam)
+- Jusqu'au 17 décembre inclus : UNE vidéo TikTok par jour, à 18 h 30. Ensuite, deux par jour s'il n'y a eu aucun nouvel avertissement.
+- Uniquement des vidéos refaites (sans « Pari tenu », carte de fin « Jeu gratuit, sans argent ») et des légendes conformes à ces règles, sans adresse de site.
+- Si une publication TikTok passe en erreur ou disparaît : ne pas la republier, arrêter TikTok et prévenir Sam.
