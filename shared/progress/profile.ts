@@ -9,6 +9,7 @@
  *  - Chaque niveau gagné rapporte un bonus de pièces.
  *  - Les pièces ne s'achètent pas et ne se convertissent pas en argent : aucun pari, aucun lot.
  */
+import { CUSTOM_TITLE_PREFIX, isCustomTitleId } from '../custom-title';
 import type { GameState } from '../engine';
 import type { Difficulty } from '../ai';
 import { DEFAULT_APPEARANCE, ITEMS, getItem, type Appearance, type Item } from './catalog';
@@ -219,7 +220,7 @@ export function sanitizeProfile(raw: unknown): Profile {
   if (r.season && typeof r.season.id === 'string' && /^\d{4}-\d{2}$/.test(r.season.id)) {
     p.season = { id: r.season.id, points: num(r.season.points), claimed: Array.isArray(r.season.claimed) ? [...new Set(r.season.claimed.map(num).filter((n) => n >= 1 && n <= PASS_TIERS))] : [] };
   }
-  if (Array.isArray(r.titles)) p.titles = [...new Set(r.titles.filter((t): t is string => typeof t === 'string' && /^(pass|ligue|patron|album|serie|saison|fete|tdc|cpm|ccf):[\w-]{1,20}$/.test(t)))];
+  if (Array.isArray(r.titles)) p.titles = [...new Set(r.titles.filter((t): t is string => typeof t === 'string' && (/^(pass|ligue|patron|album|serie|saison|fete|tdc|cpm|ccf):[\w-]{1,20}$/.test(t) || isCustomTitleId(t))))];
   if (Array.isArray(r.album)) p.album = [...new Set(r.album.filter((k): k is string => typeof k === 'string' && ALBUM_KEYS.includes(k)))];
   if (Array.isArray(r.titles)) { const cdm = r.titles.filter((t): t is string => typeof t === 'string' && isCdmTitle(t)); if (cdm.length) p.titles = [...new Set([...(p.titles ?? []), ...cdm])]; } // titres de la campagne du Courtisan
   if (Array.isArray(r.albumPages)) p.albumPages = [...new Set(r.albumPages.filter((k): k is string => typeof k === 'string' && ALBUM.some((a) => a.id === k)))];
@@ -883,6 +884,7 @@ export function availableTitles(p: Profile): string[] {
 }
 export function titleLabel(id: string | undefined): string | null {
   if (!id) return null;
+  if (isCustomTitleId(id)) return id.slice(CUSTOM_TITLE_PREFIX.length);
   if (id.startsWith('patron:')) return `Tombeur de ${BOSSES.find((b) => b.id === id.slice(7))?.name ?? 'patron'}`;
   if (id.startsWith('tdc:')) return tdcTitleFr(id.slice(4));
   if (id.startsWith('cdm:')) return cdmTitleFr(id.slice(4));

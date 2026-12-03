@@ -15,6 +15,8 @@ import { PERSONAS } from '../game/personas';
 import type { ProfileApi } from '../account/useProfile';
 import { sound } from '../audio/sound';
 import { Icon } from './Icon';
+import { api, ApiError } from '../account/api';
+import { CUSTOM_TITLE_MAX, CUSTOM_TITLE_PREFIX, cleanCustomTitle } from '../../../shared/custom-title';
 import { BigAction, Shell, useToast } from './kit';
 
 /** Bandeau de l'événement en cours (et des pièces boostées). */
@@ -153,20 +155,76 @@ export function PassScreen({ pa, onBack }: { pa: ProfileApi; onBack: () => void 
   );
 }
 
-/** Choix du titre affiché sous le pseudo. */
+/** Choix du titre affiché sous le pseudo, et proposition d'un titre personnalisé (validé par l'équipe). */
 export function TitlePicker({ pa }: { pa: ProfileApi }) {
   const ids = availableTitles(pa.profile);
   const [err, setErr] = useState<string | null>(null);
-  if (!ids.length) return <p className="muted small">{tr('app.debloquez_des_succes_pour_gagner_des')}</p>;
   return (
-    <label className="field">
-      <span>{tr('app.titre_affiche_sous_votre_pseudo')}</span>
-      <select value={pa.profile.title ?? ''} onChange={async (e) => setErr(await pa.chooseTitle(e.target.value || null))}>
-        <option value="">{tr('app.aucun')}</option>
-        {ids.map((id) => <option key={id} value={id}>{titleL(id)}</option>)}
-      </select>
-      {err && <span className="error">{err}</span>}
-    </label>
+    <>
+      {ids.length ? (
+        <label className="field">
+          <span>{tr('app.titre_affiche_sous_votre_pseudo')}</span>
+          <select value={pa.profile.title ?? ''} onChange={async (e) => setErr(await pa.chooseTitle(e.target.value || null))}>
+            <option value="">{tr('app.aucun')}</option>
+            {ids.map((id) => <option key={id} value={id}>{titleL(id)}</option>)}
+          </select>
+          {err && <span className="error">{err}</span>}
+        </label>
+      ) : <p className="muted small">{tr('app.debloquez_des_succes_pour_gagner_des')}</p>}
+      <CustomTitle pa={pa} />
+    </>
+  );
+}
+
+interface TitleReq { id: number; text: string; status: 'attente' | 'accepte' | 'refuse'; reason: string | null }
+/** Titre personnalisé (idée de MoiGentil) : proposé ici, accepté ou refusé par l'équipe, le joueur est prévenu. */
+function CustomTitle({ pa }: { pa: ProfileApi }) {
+  const [open, setOpen] = useState(false);
+  const [text, setText] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const [last, setLast] = useState<TitleReq | null>(null);
+  const token = pa.session?.token ?? null;
+  useEffect(() => {
+    if (!token) return;
+    api<{ items: TitleReq[] }>('/title/custom', { token }).then((r) => {
+      const l = r.items[0] ?? null;
+      setLast(l);
+      // Accepté pendant que l'appli était ouverte : on recharge le profil pour l'afficher tout de suite.
+      if (l?.status === 'accepte' && !(pa.profile.titles ?? []).includes(CUSTOM_TITLE_PREFIX + l.text)) pa.refresh();
+    }).catch(() => {});
+  }, [token]);
+  if (!pa.isAccount || !token) return <p className="muted small">{tr('app.tp.accountOnly')}</p>;
+  const send = async () => {
+    setBusy(true); setMsg(null);
+    try {
+      const r = await api<{ item: TitleReq }>('/title/custom', { body: { text }, token });
+      setLast(r.item); setOpen(false); setText(''); setMsg({ ok: true, text: tr('app.tp.sent') });
+    } catch (e) {
+      const code = e instanceof ApiError && typeof e.data.code === 'string' ? e.data.code : '';
+      setMsg({ ok: false, text: code.startsWith('tp.err.') ? tr(code as MessageKey) : e instanceof Error ? e.message : tr('app.tp.cancel') });
+    }
+    setBusy(false);
+  };
+  const status = last ? tr(last.status === 'attente' ? 'app.tp.pending' : last.status === 'accepte' ? 'app.tp.approved' : 'app.tp.refused', { t: last.text }) + (last.status === 'refuse' && last.reason ? ` (${last.reason})` : '') : null;
+  return (
+    <div className="custom-title">
+      {status && <p className={`small ${last?.status === 'refuse' ? 'error' : 'muted'}`}>{status}</p>}
+      {!open ? (
+        last?.status !== 'attente' && <button className="btn small" onClick={() => setOpen(true)}>✏️ {tr('app.tp.propose')}</button>
+      ) : (
+        <div className="field">
+          <span>{tr('app.tp.custom')}</span>
+          <input value={text} maxLength={CUSTOM_TITLE_MAX} placeholder={tr('app.tp.placeholder')} onChange={(e) => setText(e.target.value)} />
+          <small className="muted">{tr('app.tp.rules')}</small>
+          <div className="row" style={{ display: 'flex', gap: 8, marginTop: 6 }}>
+            <button className="btn primary small" disabled={busy || !cleanCustomTitle(text)} onClick={() => void send()}>{tr('app.tp.send')}</button>
+            <button className="btn small" onClick={() => { setOpen(false); setMsg(null); }}>{tr('app.tp.cancel')}</button>
+          </div>
+        </div>
+      )}
+      {msg && <p className={`small ${msg.ok ? 'muted' : 'error'}`}>{msg.text}</p>}
+    </div>
   );
 }
 

@@ -2,6 +2,7 @@ import { shortDateL } from '../i18n/data';
 import { loc, tr } from '../i18n/lang';
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { Icon } from './Icon';
+import { askConfirm } from './confirm';
 import {
   CATEGORY_LABELS, getItem, itemsOf, resolveAppearance, type Appearance, type Category, type Item,
 } from '../../../shared/progress/catalog';
@@ -115,6 +116,8 @@ export function ShopScreen({ profile, settings, onBuy, onEquip, onBack }: Props)
   const [busy, setBusy] = useState(false);
   const doBuy = async () => {
     sound.unlock();
+    // Confirmation avant de payer (idée de MoiGentil : achat fait par erreur en touchant trop vite).
+    if (item.price > 0 && !(await askConfirm(tr('app.confirmer_achat', { name: item.name, v: item.price.toLocaleString(loc()) }), tr('app.acheter_ok')))) return;
     setBusy(true);
     const err = await onBuy(item.id);
     setBusy(false);

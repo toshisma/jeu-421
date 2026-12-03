@@ -657,6 +657,7 @@ export const cartesDe: Record<string, string> = {
   "cf.mode.table": "Tisch {code}",
   "cf.mode.avec_quel_deck_rejoignez_vous_la": "Mit welchem Deck trittst du dem Tisch bei? Du kannst es in der Lobby noch ändern.",
   "cf.mode.rejoindre": "Beitreten",
+  "cf.mode.confirmer_achat_booster": "Einen Booster mit deinen Kronkorken kaufen?",
   "cf.mode.partie_en_cours": "Laufendes Spiel",
   "cf.mode.classee": "Rangliste",
   "cf.mode.entre_amis": "Mit Freunden",

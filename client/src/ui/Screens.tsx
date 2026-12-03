@@ -345,6 +345,7 @@ export function SettingsScreen({ settings, onChange, onBack }: { settings: Setti
             <Toggle label={tr('app.lancer_au_gobelet')} hint={tr('app.les_des_partent_d_un_gobelet_renvers')} checked={settings.cup} onChange={(b) => set({ cup: b })} />
             <Toggle label={tr('app.vibrations')} hint={tr('app.quand_les_des_frappent_telephone')} checked={settings.vibrate} onChange={(b) => set({ vibrate: b })} />
             <Toggle label={tr('app.m_alerter_quand_c_est_mon_tour')} hint={tr('app.onglet_qui_clignote_et_petit_son_qua')} checked={settings.turnAlert} onChange={(b) => set({ turnAlert: b })} />
+            <Toggle label={tr('app.ralenti_gros_coups')} hint={tr('app.ralenti_gros_coups_hint')} checked={settings.slowmo !== false} onChange={(b) => set({ slowmo: b })} />
           </div>
         </Section>
         <Section title={tr('app.graphismes')}>

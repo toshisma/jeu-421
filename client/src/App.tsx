@@ -7,6 +7,7 @@ import { Suspense, useEffect, useLayoutEffect, useRef, useMemo, useState } from 
 import type { GameConfig } from '../../shared/config';
 import { sound } from './audio/sound';
 import { setHaptics } from './audio/haptics';
+import { fxPrefs } from './three/fxPrefs';
 import { LocalController, type Opponent } from './game/localController';
 import { PERSONAS, type Persona } from './game/personas';
 import { loadSession, loadSettings, saveSettings, type Settings } from './settings';
@@ -237,6 +238,7 @@ export function App() {
   const setSettings = (s: Settings) => { setSettingsState(s); saveSettings(s); };
   useEffect(() => { sound.configure({ volume: settings.volume, muted: settings.muted }); }, [settings.volume, settings.muted]);
   useEffect(() => { setHaptics(settings.vibrate); }, [settings.vibrate]);
+  useEffect(() => { fxPrefs.slowMo = settings.slowmo !== false; }, [settings.slowmo]);
   // Présence (statistiques publiques) : seulement avec un serveur.
   useEffect(() => { if (!STANDALONE) startPresence(); }, []);
   // Visite anonyme (provenance, page d'arrivée) ; rattachée au compte à la connexion.

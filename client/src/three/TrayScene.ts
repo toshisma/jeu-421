@@ -62,6 +62,8 @@ interface DieObj {
   offset: THREE.Quaternion; // rotation de maillage (étiquetage des faces)
 }
 
+import { fxPrefs } from './fxPrefs';
+
 export class TrayScene {
   private renderer: THREE.WebGLRenderer;
   private scene = new THREE.Scene();
@@ -960,8 +962,9 @@ export class TrayScene {
       if (pb.t0 === null) pb.t0 = now;
       // Temps du lancer : normal, puis ralenti sur la fin quand le coup est exceptionnel.
       const slowFrom = pb.sim.frameCount - 80;
-      const scale = pb.dramatic && pb.frame > slowFrom ? 0.3 : 1;
-      if (pb.dramatic && pb.frame > slowFrom - 10 && this.zoomTarget === 0) {
+      const slow = pb.dramatic && fxPrefs.slowMo;
+      const scale = slow && pb.frame > slowFrom ? 0.3 : 1;
+      if (slow && pb.frame > slowFrom - 10 && this.zoomTarget === 0) {
         this.zoomTarget = 1;
         this.zoomK = 0.68;
         // Gros plan sur le centre des dés à leur position finale.

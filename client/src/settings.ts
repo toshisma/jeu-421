@@ -17,6 +17,8 @@ export interface Settings {
   cup: boolean;
   /** Alerte « À vous de jouer » quand l'onglet est en arrière-plan. */
   turnAlert: boolean;
+  /** Ralenti et gros plan sur le 4-2-1 et les trois as. */
+  slowmo: boolean;
 }
 
 const KEY = '421.settings';
@@ -32,6 +34,7 @@ export const DEFAULT_SETTINGS: Settings = {
   difficulty: 'normal',
   cup: true,
   turnAlert: true,
+  slowmo: true,
 };
 
 export function loadSettings(): Settings {

@@ -431,6 +431,7 @@ function CfModeScreens(props: CfModeProps) {
         onChallenge={challenge} onWatch={watch} onFriends={() => { setSheet(null); props.onFriends(); }} />}
       {sheet === 'boosters' && st && <BoostersSheet st={st} onClose={() => setSheet(null)} onOpen={() => { setSheet(null); setRoute({ r: 'booster' }); }}
         onBuy={async () => {
+          if (!(await askConfirm(tr('cf.mode.confirmer_achat_booster'), tr('app.acheter_ok')))) return;
           try { const r = await cfBuyBooster(pa.token); setSt(r.state); sound.chips(3); showToast(tr('cf.mode.booster_achete_il_vous_attend')); }
           catch (e) { showToast(e instanceof Error ? cfText(e.message) : tr('cf.mode.achat_impossible'), 'err'); }
         }} />}

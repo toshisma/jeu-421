@@ -31,6 +31,7 @@ import { createVie } from './vie';
 import { jackpotRouter } from './jackpot';
 import { jpMeets, type JpTurn } from '../shared/jackpot';
 import { createFeedback } from './feedback';
+import { createCustomTitles } from './custom-title';
 import { muteText } from '../shared/moderation';
 import { today } from '../shared/progress/quests';
 import { COUNTER_BOTS } from '../shared/bot-names';
@@ -380,6 +381,12 @@ export async function startServer(opts: ServerOptions) {
   });
   accounts.social.setIdeas(feedback.unseenFor);
   app.use('/api', feedback.router);
+  // Titres personnalisés proposés par les joueurs, validés par l'équipe (onglet admin « Titres »).
+  const customTitles = createCustomTitles({
+    store, userFromToken: accounts.userFromToken, isAdmin: stats.isAdmin, log: admin.log, now: opts.accounts?.now,
+    push: (u, title, body, url, loc) => void accounts.social.push(u, title, body, url, loc), notifyAdmins,
+  });
+  app.use('/api', customTitles.router);
 
   // Le Courtisan en ligne (créé plus bas) : sa présence s'ajoute à celle des tables du 421.
   let dmPresence: (userId: string) => ReturnType<Parameters<typeof accounts.setPresence>[0]> = () => null;

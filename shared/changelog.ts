@@ -7,6 +7,11 @@
 export interface ChangelogEntry { version: string; date: string; title: string; items: string[] }
 
 export const CHANGELOG: ChangelogEntry[] = [
+  { version: '0.69', date: '2026-12-03T22:30:00+01:00', title: 'Vos idées : titre perso, ralenti au choix, achat confirmé', items: [
+    'Titre personnalisé : avec un compte, proposez votre propre titre (Plus → Profil et succès). Il est vérifié par l’équipe, puis affiché sous votre pseudo ; vous êtes prévenu de la décision.',
+    'Réglages : le ralenti et le gros plan sur le 4-2-1 et les trois as peuvent maintenant être coupés (« Ralenti sur les gros coups »).',
+    'Boutique : chaque achat demande maintenant une confirmation, fini les achats faits par erreur en touchant trop vite. Même chose pour les boosters de Coups Fourrés.',
+  ] },
   { version: '0.68', date: '2026-12-03T21:30:00+01:00', title: 'Coups Fourrés : les boutons toujours à portée', items: [
     'Coups Fourrés sur téléphone : les boutons « Lancer les dés », « Relancer » et « M’arrêter » pouvaient disparaître sous la barre du bas sur les écrans un peu courts. Ils restent maintenant toujours visibles ; tout se resserre (cartes un peu plus petites) pour laisser la place.',
     'Quand une carte demande de choisir un dé, ce sont toujours vos vrais dés qui sont proposés (avant, l’écran pouvait montrer les dés d’avant l’animation).',

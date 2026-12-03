@@ -660,6 +660,7 @@ export const cartesFr = {
   "cf.mode.table": "Table {code}",
   "cf.mode.avec_quel_deck_rejoignez_vous_la": "Avec quel deck rejoignez-vous la table ? Vous pourrez encore en changer au salon.",
   "cf.mode.rejoindre": "Rejoindre",
+  "cf.mode.confirmer_achat_booster": "Acheter un booster avec vos capsules ?",
   "cf.mode.partie_en_cours": "Partie en cours",
   "cf.mode.classee": "Classée",
   "cf.mode.entre_amis": "Entre amis",

@@ -657,6 +657,7 @@ export const cartesNl: Record<string, string> = {
   "cf.mode.table": "Tafel {code}",
   "cf.mode.avec_quel_deck_rejoignez_vous_la": "Met welk deck kom je aan tafel? Je kunt het in de lobby nog wijzigen.",
   "cf.mode.rejoindre": "Meedoen",
+  "cf.mode.confirmer_achat_booster": "Een booster kopen met je doppen?",
   "cf.mode.partie_en_cours": "Spel bezig",
   "cf.mode.classee": "Klassement",
   "cf.mode.entre_amis": "Met vrienden",
