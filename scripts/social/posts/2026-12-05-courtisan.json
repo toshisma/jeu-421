@@ -1,0 +1,9 @@
+{ "name": "courtisan-regles", "format": "portrait", "slides": [
+  { "kicker": "Le Courtisan", "title": "Le Dix mille\nen 6 diapos", "dice": [1, 5, 1], "body": "Six dés, des points à garder, et le premier à l'objectif gagne." },
+  { "kicker": "Les dés qui rapportent", "title": "Un 1 et un 5", "dice": [1, 5], "big": "100 · 50", "body": "Un 1 vaut 100 points, un 5 vaut 50. Les 2, 3, 4 et 6 seuls ne valent rien." },
+  { "kicker": "Trois dés pareils", "title": "Valeur × 100", "dice": [4, 4, 4], "big": "400", "body": "Trois 1 valent 1 000. Chaque dé pareil en plus double les points." },
+  { "kicker": "Les suites", "title": "De 1 à 5 : 500", "dice": [1, 2, 3], "body": "De 2 à 6 : 750. Et la grande suite de 1 à 6 : 1 500." },
+  { "kicker": "Le raté", "title": "Rien qui rapporte ?", "dice": [2, 3, 6], "big": "0", "body": "Raté ! Tous les points mis de côté pendant le tour sont perdus." },
+  { "kicker": "Le grand choix", "title": "Encaisser\nou relancer ?", "dice": [5, 1, 1], "body": "Encaisse pour mettre tes points à l'abri, ou relance les dés qui restent." },
+  { "kicker": "À toi", "title": "Joue au Courtisan", "body": "Jeu de dés gratuit, sans argent, contre l'ordinateur ou entre amis." }
+] }

@@ -66,4 +66,30 @@ export const SCENARIOS = {
       ...end(10.0),
     ],
   },
+  's2026-12-05-1': {
+    duration: 14,
+    timeline: [
+      { at: 0, do: 'text', args: ['top', 'Deux as et un 6.<br>Plus fort que 6-6-6 ?'] },
+      { at: 0.4, do: 'roll', args: [[6, 1, 3], [false, false, false], 61] },
+      { at: 3.0, do: 'text', args: ['bot', 'Je garde le 6 et l’as…'] },
+      { at: 3.4, do: 'roll', args: [[6, 1, 1], [true, true, false], 62] },
+      { at: 6.4, do: 'text', args: ['bot', ''] },
+      { at: 6.4, do: 'text', args: ['mid', '6-1-1 !'] },
+      { at: 8.0, do: 'text', args: ['top', 'Oui : il bat le brelan de 6'] },
+      ...end(11.0),
+    ],
+  },
+  's2026-12-06-1': {
+    duration: 14,
+    timeline: [
+      { at: 0, do: 'text', args: ['top', 'Une suite<br>en deux lancers ?'] },
+      { at: 0.4, do: 'roll', args: [[5, 2, 4], [false, false, false], 71] },
+      { at: 3.0, do: 'text', args: ['bot', '5 et 4 gardés, il manque un 6 ou un 3'] },
+      { at: 3.4, do: 'roll', args: [[5, 6, 4], [true, false, true], 72] },
+      { at: 6.4, do: 'text', args: ['bot', ''] },
+      { at: 6.4, do: 'text', args: ['mid', 'Suite 6-5-4 !'] },
+      { at: 8.0, do: 'text', args: ['top', 'Elle bat même 6-6-5'] },
+      ...end(11.0),
+    ],
+  },
 };
