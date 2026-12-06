@@ -1,0 +1,10 @@
+{ "name": "poker-menteur-regles", "format": "portrait", "slides": [
+  { "kicker": "Poker menteur", "title": "Le jeu de dés\ndu bluff", "big": "5 dés", "body": "Un gobelet, cinq dés de poker, et une question : il dit vrai ou pas ?" },
+  { "kicker": "Les dés", "title": "Du 9 à l'As", "big": "9 10 V D R A", "body": "Six faces : 9, 10, Valet, Dame, Roi et As, de la plus faible à la plus forte." },
+  { "kicker": "Ton tour", "title": "Annonce\nau voisin", "body": "Tu secoues le gobelet, tu regardes tes dés en cachette et tu annonces une main. Vraie… ou fausse." },
+  { "kicker": "Le voisin", "title": "Je crois\nou « Menteur ! »", "body": "S'il te croit, il prend le gobelet, peut relancer une fois de 0 à 5 dés, puis annonce plus haut au suivant." },
+  { "kicker": "« Menteur ! »", "title": "On soulève\nle gobelet", "body": "Si les dés valent au moins l'annonce, celui qui a crié perd une vie. Sinon, c'est l'annonceur." },
+  { "kicker": "Les mains", "title": "De la plus faible\nà la plus forte", "body": "Rien · Paire · Double paire · Brelan · Petite suite · Grande suite · Full · Carré · Poker" },
+  { "kicker": "La fin", "title": "Le dernier\nen vie gagne", "big": "3 vies", "body": "De 2 à 6 joueurs. Une vie perdue à chaque bluff démasqué… ou à chaque erreur." },
+  { "kicker": "À toi", "title": "Joue au\nPoker menteur", "body": "Jeu de dés gratuit, sans argent, contre l'ordinateur ou entre amis." }
+] }

@@ -1,0 +1,10 @@
+{ "name": "vocabulaire-421", "format": "portrait", "slides": [
+  { "kicker": "Le 421 expliqué", "title": "Parle comme\nun vrai joueur", "dice": [6, 1, 1], "body": "Les mots du 421, en 6 diapos." },
+  { "kicker": "La fiche", "title": "Deux as\n+ un dé", "dice": [6, 1, 1], "body": "On ne dit pas « deux as et un 6 » mais « une fiche de 6 ». Elle vaut 6." },
+  { "kicker": "La baraque", "title": "Trois dés\npareils", "dice": [5, 5, 5], "body": "Aussi appelée brelan ou zenzi. 5-5-5 vaut 5." },
+  { "kicker": "La tierce", "title": "Trois dés\nqui se suivent", "dice": [5, 4, 3], "body": "C'est la suite. 6-5-4 bat 3-2-1." },
+  { "kicker": "La nénette", "title": "Le 2-2-1", "dice": [2, 2, 1], "body": "La plus faible combinaison du jeu. Celui qui perd avec prend au moins 2 jetons." },
+  { "kicker": "Charge et décharge", "title": "Les 2 temps\nd'une partie", "body": "Charge : le perdant de chaque manche prend des jetons au milieu de la table.\nDécharge : le meilleur donne les siens au perdant." },
+  { "kicker": "« Le bon »", "title": "S'arrêter\nen avance", "dice": [6, 5, 4], "body": "Premier de la manche et content de ta main ? Dis « le bon » : les suivants n'auront pas plus de lancers que toi." },
+  { "kicker": "À toi", "title": "Joue au 421", "body": "Jeu de dés gratuit, sans argent, entre amis ou contre l'ordinateur." }
+] }

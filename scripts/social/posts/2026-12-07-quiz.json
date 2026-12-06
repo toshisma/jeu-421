@@ -1,0 +1,9 @@
+{ "name": "quiz-duels", "format": "portrait", "slides": [
+  { "kicker": "Quiz du 421", "title": "Quelle main\nest la plus forte ?", "dice": [4, 2, 1], "body": "4 duels. Note tes réponses, la solution est à la fin." },
+  { "kicker": "Duel 1", "title": "6-6-6\nou 5-1-1 ?", "dice": [6, 6, 6], "body": "Un brelan de 6 contre deux as et un 5." },
+  { "kicker": "Duel 2", "title": "2-2-2\nou 6-5-4 ?", "dice": [2, 2, 2], "body": "Le plus petit brelan contre la plus grande suite." },
+  { "kicker": "Duel 3", "title": "3-2-1\nou 6-6-5 ?", "dice": [3, 2, 1], "body": "La plus petite suite contre une grosse paire de 6." },
+  { "kicker": "Duel 4", "title": "Trois as\nou 6-1-1 ?", "dice": [1, 1, 1], "body": "Les deux ont des as… mais un seul passe devant." },
+  { "kicker": "Les réponses", "title": "Alors, combien\nde bonnes ?", "body": "1. 6-6-6  ·  2. 2-2-2\n3. 3-2-1  ·  4. Trois as\nJuste au-dessus : le 4-2-1, toujours en tête." },
+  { "kicker": "À toi", "title": "Joue au 421", "body": "Jeu de dés gratuit, sans argent, entre amis, en famille ou contre l'ordinateur." }
+] }
