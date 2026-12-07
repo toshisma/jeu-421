@@ -5,6 +5,7 @@ import { useNavGuard } from './navGuard';
 import { DEFAULT_CONFIG, type GameConfig } from '../../../shared/config';
 import { AVATARS } from '../../../shared/protocol';
 import { OnlineController, OnlineSession } from '../game/online';
+import { canPark, closeParkedTable, parkTable, peekParkedTable, releaseParkedTable } from '../game/parkedTable';
 import { loadSession, type Settings } from '../settings';
 import { ConfigEditor } from './ConfigEditor';
 import { GameScreen, type EndReward } from './GameScreen';
@@ -25,7 +26,7 @@ import { usePresenceLayer } from '../presence';
 import { tr, trServer } from '../i18n/lang';
 import { botName, describeCfg, trn } from '../i18n/g421';
 
-export type OnlineMode = { kind: 'create'; invite?: string } | { kind: 'join'; code?: string; auto?: boolean } | { kind: 'resume' } | { kind: 'quick' };
+export type OnlineMode = { kind: 'create'; invite?: string } | { kind: 'join'; code?: string; auto?: boolean } | { kind: 'resume' } | { kind: 'quick' } | { kind: 'parked' };
 type Mode = OnlineMode;
 
 /** Table rejointe : le code d'invitation quitte l'adresse (sinon recharger la page le réutiliserait). */
@@ -52,7 +53,12 @@ export function OnlineFlow({ mode, settings, onSettings, onExit, onCancel, appea
   appearance: Appearance; onGameEnd: (state: GameState, meId: string, ctx: RewardContext) => Promise<EndReward | null>;
   auth: string | null; onServerReward: (r: EndReward) => void; pa: ProfileApi;
 }) {
-  const [session, setSession] = useState<OnlineSession | null>(null);
+  // 0.71 : retour à un salon laissé ouvert pendant qu'on naviguait ailleurs.
+  const [session, setSession] = useState<OnlineSession | null>(() => (mode.kind === 'parked' ? peekParkedTable() : null));
+  useEffect(() => {
+    if (mode.kind !== 'parked') return;
+    if (session) releaseParkedTable(session); else onExit();
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [name, setName] = useState(settings.name || pa.session?.username || '');
@@ -63,15 +69,19 @@ export function OnlineFlow({ mode, settings, onSettings, onExit, onCancel, appea
   // Présence (administration) : salon ou partie, avec le code de la table.
   usePresenceLayer(session?.room ? { view: session.room.status === 'playing' ? 'partie' : 'salon', code: session.room.code } : null);
 
-  const exit = () => { session?.leave(); onExit(); };
-  // Partir par la barre du bas (salon ou partie) : on quitte la table comme avec la flèche retour ;
-  // en pleine partie, l'écran de jeu demande d'abord confirmation (le serveur joue à votre place).
-  useNavGuard(session ? { leave: () => session.leave() } : null);
+  // 0.71 : quitter l'écran d'un salon (flèche retour ou barre du bas) garde la table ouverte ; une pastille
+  // permet d'y revenir de partout. En pleine partie, on quitte la table comme avant (après confirmation).
+  const leaveOrPark = () => { if (session && canPark(session)) parkTable(session); else session?.leave(); };
+  const exit = () => { leaveOrPark(); onExit(); };
+  const quitTable = () => { session?.leave(); onExit(); };
+  useNavGuard(session ? { leave: leaveOrPark } : null);
   const cancel = () => { session?.leave(); (onCancel ?? onExit)(); };
 
   const connect = async (kind: 'create' | 'join' | 'resume' | 'quick') => {
     setBusy(true);
     setError(null);
+    // Une seule table à la fois : rejoindre ou ouvrir une autre table ferme celle laissée ouverte.
+    closeParkedTable();
     const s = new OnlineSession(auth, onServerReward, pa.onServerProfile);
     s.dice = pa.profile.equipped.dice;
     try {
@@ -126,7 +136,7 @@ export function OnlineFlow({ mode, settings, onSettings, onExit, onCancel, appea
     );
   }
   if (session?.kicked) return <Shell title={tr('g421.on.table')} onBack={onExit}><p>{trServer(session.kicked)}</p><button className="btn primary" onClick={onExit}>{tr('g421.on.backHome')}</button></Shell>;
-  if (session?.room) return <><Lobby session={session} onExit={exit} pa={pa} /><Notices session={session} /><Chat session={session} pa={pa} /></>;
+  if (session?.room) return <><Lobby session={session} onExit={exit} onQuit={quitTable} pa={pa} /><Notices session={session} /><Chat session={session} pa={pa} /></>;
 
   const isJoin = mode.kind === 'join';
   const waiting = mode.kind === 'resume' || mode.kind === 'quick';
@@ -182,7 +192,7 @@ function TableFields({ table, onChange, pa, minPlayers = 2 }: { table: TableSett
   );
 }
 
-function Lobby({ session, onExit, pa }: { session: OnlineSession; onExit: () => void; pa: ProfileApi }) {
+function Lobby({ session, onExit, onQuit, pa }: { session: OnlineSession; onExit: () => void; onQuit: () => void; pa: ProfileApi }) {
   const room = session.room!;
   const me = room.members.find((m) => m.id === session.playerId);
   const isHost = session.isHost;
@@ -253,6 +263,8 @@ function Lobby({ session, onExit, pa }: { session: OnlineSession; onExit: () => 
               </button>
             )}
             {err && <p className="error">{err}</p>}
+            <p className="muted small lobby-park-hint">{tr('g421.on.parkHint')}</p>
+            <button className="btn small" onClick={onQuit}><Icon name="close" size={16} />{tr('g421.on.quitTable')}</button>
           </div>
         </section>
         <section>

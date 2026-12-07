@@ -3,6 +3,8 @@ import { LangHint } from './i18n/LangHint';
 import { JackpotToast } from './ui/Jackpot';
 import { captureBistrotLink } from './bistrots';
 import { FriendOnlineToast, FriendsScreen, InviteBanner } from './ui/Friends';
+import { ParkedTablePill } from './ui/ParkedTable';
+import { useParkedTable } from './game/parkedTable';
 import { Suspense, useEffect, useLayoutEffect, useRef, useMemo, useState } from 'react';
 import type { GameConfig } from '../../shared/config';
 import { sound } from './audio/sound';
@@ -206,7 +208,11 @@ export function App() {
           : tInvite || tSched ? { name: 'hub', tab: 'tournois' }
             : jouer === 'courtisan' ? { name: 'dixmille', pending: { play: true } } : jouer === 'cartes' ? { name: 'cf', pending: { play: true } } : jouer === 'poker' ? { name: 'poker', pending: { play: true } }
               : jouer === 'amis' ? { name: 'online', mode: { kind: 'create' } } : openCf ? { name: 'cf', ...(openCf === 'tournoi' ? { pending: { tournoi: true } } : {}) } : openDefi ? { name: 'challenge' } : openPm ? { name: 'messages', with: openPm } : openBistrot ? { name: 'friends' } : openSoloWeek ? { name: 'campaigns', focus: 'ranking' } : { name: 'home' });
-  const [resume, setResume] = useState(loadSession);
+  const [savedResume, setResume] = useState(loadSession);
+  // 0.71 : un salon laissé ouvert n'est pas une « partie à reprendre » (la pastille y ramène).
+  const parkedTable = useParkedTable();
+  useEffect(() => { if (!parkedTable) setResume(loadSession()); }, [parkedTable]);
+  const resume = savedResume && !(parkedTable && parkedTable.code === savedResume.code) ? savedResume : null;
   const [courtResume, setCourtResume] = useState(loadDmSession);
   const [pokerResume, setPokerResume] = useState(loadPmSession);
   /** Rejoindre une table : du 421, ou du Courtisan (`game`). */
@@ -597,6 +603,7 @@ export function App() {
         <Suspense fallback={<div className="screen-loading" role="status" aria-label={tr('app.chargement')}><span className="spinner" aria-hidden /></div>}>{view}</Suspense>
         {!STANDALONE && <FriendOnlineToast pa={pa} />}
         {!STANDALONE && <JackpotToast />}
+        {!STANDALONE && screen.name !== 'online' && <ParkedTablePill quiet={inGame} onReturn={go(() => setScreen({ name: 'online', mode: { kind: 'parked' } }))} />}
         {!STANDALONE && !atTable && <LangHint />}
         {!STANDALONE && !atTable && screen.name !== 'cf' && <CfChallengeBanner pa={pa} onOpen={go(() => setScreen({ name: 'cf' }))} />}
         {!STANDALONE && !atTable && <InviteBanner pa={pa} onJoin={(code, game) => go(() => joinTable(code, game))()} />}

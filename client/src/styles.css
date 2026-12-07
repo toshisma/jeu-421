@@ -5570,3 +5570,19 @@ button.mode-chip { cursor: pointer; }
 
 /* « Jouer avec … » toujours visible en bas de la fenêtre « Contre l'ordinateur » (avant : il fallait défiler pour le trouver). */
 .cf-sticky-go { position: sticky; bottom: 0; z-index: 2; box-shadow: 0 -10px 18px 6px #1e1233, 0 6px 0 rgba(0,0,0,.3); }
+/* 0.71 : salon laissé ouvert pendant qu'on navigue ailleurs */
+.parked-table { position: fixed; z-index: 115; right: 10px; bottom: max(10px, var(--sab, env(safe-area-inset-bottom))); display: flex; align-items: stretch;
+  max-width: calc(100% - 20px); border-radius: 999px; background: #1d2a33; border: 2px solid #f2b632; box-shadow: 0 8px 26px rgba(0,0,0,.5); overflow: hidden;
+  animation: pop-in .35s cubic-bezier(.2,1.4,.4,1); }
+.parked-table.go { border-color: #4cd07d; animation: pop-in .35s cubic-bezier(.2,1.4,.4,1), pt-glow 1.2s ease-in-out infinite alternate; }
+@keyframes pt-glow { from { box-shadow: 0 8px 26px rgba(0,0,0,.5); } to { box-shadow: 0 0 0 4px rgba(76,208,125,.35), 0 8px 26px rgba(0,0,0,.5); } }
+.parked-table .pt-main { display: flex; align-items: center; gap: 7px; padding: 4px 6px 4px 9px; background: none; border: 0; color: #f3efe6; text-align: left; cursor: pointer; min-width: 0; }
+.parked-table .pt-main > span:first-child { font-size: 1.1rem; }
+.parked-table .pt-go { padding: 4px 9px; border-radius: 999px; background: #f2b632; color: #1d2a33; font-weight: 700; font-size: .8rem; white-space: nowrap; }
+.parked-table.go .pt-go { background: #4cd07d; }
+.parked-table .pt-text { display: grid; min-width: 0; line-height: 1.2; }
+.parked-table .pt-text b { font-size: .8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.parked-table .pt-text small { font-size: .72rem; opacity: .8; white-space: nowrap; }
+.parked-table .pt-close { background: rgba(255,255,255,.06); border: 0; border-left: 1px solid rgba(255,255,255,.12); color: #f3efe6; padding: 0 11px; font-size: .9rem; cursor: pointer; }
+.lobby-park-hint { margin: 6px 0 2px; }
+@media (prefers-reduced-motion: reduce) { .parked-table, .parked-table.go { animation: none; } }

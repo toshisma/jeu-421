@@ -7,6 +7,11 @@
 export interface ChangelogEntry { version: string; date: string; title: string; items: string[] }
 
 export const CHANGELOG: ChangelogEntry[] = [
+  { version: '0.71', date: '2026-12-08T04:00:00+01:00', title: 'Votre table reste ouverte', items: [
+    'Table en ligne : vous pouvez maintenant aller ailleurs sur le site (boutique, collection, autre jeu…) pendant que vous attendez des joueurs. Votre table reste ouverte et visible dans les tables ouvertes.',
+    'Une pastille « Votre table est ouverte » vous suit partout : elle montre le nombre de joueurs, sonne quand quelqu’un s’assoit, et « Revenir » vous ramène à la table. La croix ferme la table.',
+    'Pour fermer vraiment votre table depuis le salon : nouveau bouton « Quitter la table ».',
+  ] },
   { version: '0.70', date: '2026-12-03T23:00:00+01:00', title: 'Coups Fourrés : plus d’égalité « pour rien »', items: [
     'Égalités : quand deux joueurs ont la même combinaison, celui qui l’a faite en moins de lancers gagne la manche ; sinon, le premier à avoir joué. Une manche ne se termine plus sans que personne ne donne.',
     'Correction : un 4-2-1 touché par le piège « Faux 4-2-1 » perd désormais contre un vrai 4-2-1 (il faisait « égalité » à tort).',
