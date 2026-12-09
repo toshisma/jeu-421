@@ -1,0 +1,9 @@
+{ "name": "erreurs-debutant", "format": "portrait", "slides": [
+  { "kicker": "Astuces du 421", "title": "5 erreurs\nde débutant", "dice": [6, 5, 4], "body": "Tu en fais combien ? Compte-les, diapo après diapo." },
+  { "kicker": "Erreur 1", "title": "Relancer\nun 6-5-4", "dice": [6, 5, 4], "body": "Cette suite fait mieux que 85 % des lancers. Garde-la !" },
+  { "kicker": "Erreur 2", "title": "Jouer 3 lancers\nen premier", "dice": [6, 6, 5], "body": "Le premier joueur fixe le nombre de lancers des autres. Bon tirage dès le 1er lancer ? Arrête-toi : ils n'auront qu'un lancer." },
+  { "kicker": "Erreur 3", "title": "Viser le 4-2-1\nà tout prix", "dice": [4, 2, 3], "body": "Pendant la charge, le but est juste de ne pas être dernier. Le 4-2-1 sert surtout pendant la décharge." },
+  { "kicker": "Erreur 4", "title": "Oublier\nla nénette", "dice": [2, 2, 1], "body": "Avec 2-2 et un dé à relancer, un 1 donne la pire main du jeu." },
+  { "kicker": "Erreur 5", "title": "Lâcher\ndeux as", "dice": [3, 1, 1], "body": "Garde-les ! Au pire tu fais 2-1-1, qui bat toutes les suites. Et 1 lancer sur 6 donne trois as." },
+  { "kicker": "À toi", "title": "Joue au 421", "body": "Jeu de dés gratuit, sans argent, entre amis ou contre l'ordinateur." }
+] }

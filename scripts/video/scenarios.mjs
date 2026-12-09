@@ -133,4 +133,27 @@ export const SCENARIOS = {
       ...end(11.0),
     ],
   },
+  's2026-12-10-1': {
+    duration: 12,
+    timeline: [
+      { at: 0, do: 'text', args: ['top', 'Un seul lancer.<br>Pas un de plus.'] },
+      { at: 0.4, do: 'roll', args: [[4, 2, 1], [false, false, false], 111, true] },
+      { at: 4.4, do: 'text', args: ['mid', '4-2-1 !'] },
+      { at: 6.0, do: 'text', args: ['top', 'Du premier coup :<br>1 lancer sur 36'] },
+      ...end(9.0),
+    ],
+  },
+  's2026-12-11-1': {
+    duration: 14,
+    timeline: [
+      { at: 0, do: 'text', args: ['top', 'Deux as et un 2.<br>Ça vaut quoi ?'] },
+      { at: 0.4, do: 'roll', args: [[2, 1, 5], [false, false, false], 121] },
+      { at: 3.0, do: 'text', args: ['bot', 'Je garde le 2 et l’as…'] },
+      { at: 3.4, do: 'roll', args: [[2, 1, 1], [true, true, false], 122] },
+      { at: 6.4, do: 'text', args: ['bot', ''] },
+      { at: 6.4, do: 'text', args: ['mid', '2-1-1'] },
+      { at: 8.0, do: 'text', args: ['top', 'Elle bat 6-5-4<br>et toutes les suites !'] },
+      ...end(11.0),
+    ],
+  },
 };

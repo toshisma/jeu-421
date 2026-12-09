@@ -1,0 +1,9 @@
+{ "name": "regles-421", "format": "portrait", "slides": [
+  { "kicker": "Le 421 expliqué", "title": "Les règles\nen 6 diapos", "dice": [4, 2, 1], "body": "De 2 à 6 joueurs, 3 dés et 21 jetons. C'est parti !" },
+  { "kicker": "Ton tour", "title": "3 lancers\nau plus", "dice": [6, 3, 2], "body": "Lance les 3 dés. Garde ceux qui t'arrangent, relance les autres. Tu peux t'arrêter quand tu veux." },
+  { "kicker": "Le premier joueur", "title": "Il fixe\nle rythme", "body": "S'il s'arrête après 1 lancer, les autres n'ont droit qu'à 1 lancer. Après 2 lancers : 2 au plus pour tout le monde." },
+  { "kicker": "Qui perd ?", "title": "La plus\nfaible main", "dice": [2, 2, 1], "body": "Elle perd la manche. La meilleure main fixe le nombre de jetons : 4-2-1 = 8, trois as = 7, suite = 2…" },
+  { "kicker": "La charge", "title": "On prend\ndes jetons", "body": "Les 21 jetons sont au milieu de la table. À chaque manche, le perdant en prend autant que vaut la meilleure main." },
+  { "kicker": "La décharge", "title": "On s'en\ndébarrasse", "dice": [1, 1, 1], "body": "Le meilleur donne au perdant autant de jetons que vaut sa main. Plus aucun jeton ? Tu sors, gagnant. Le dernier à en garder a perdu." },
+  { "kicker": "À toi", "title": "Joue au 421", "body": "Jeu de dés gratuit, sans argent, entre amis ou contre l'ordinateur." }
+] }
