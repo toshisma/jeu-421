@@ -156,4 +156,30 @@ export const SCENARIOS = {
       ...end(11.0),
     ],
   },
+  's2026-12-12-1': {
+    duration: 13,
+    timeline: [
+      { at: 0, do: 'text', args: ['top', 'Premier à jouer.<br>Tu t’arrêtes quand ?'] },
+      { at: 0.4, do: 'roll', args: [[6, 1, 1], [false, false, false], 131] },
+      { at: 3.2, do: 'text', args: ['bot', '6-1-1 du premier coup…'] },
+      { at: 5.0, do: 'text', args: ['bot', ''] },
+      { at: 5.0, do: 'text', args: ['mid', 'Je m’arrête là !'] },
+      { at: 7.0, do: 'text', args: ['top', 'Les autres n’auront<br>qu’un seul lancer'] },
+      ...end(10.0),
+    ],
+  },
+  's2026-12-13-1': {
+    duration: 15,
+    timeline: [
+      { at: 0, do: 'text', args: ['top', 'Un as, puis deux…<br>et le troisième ?'] },
+      { at: 0.4, do: 'roll', args: [[1, 3, 5], [false, false, false], 141] },
+      { at: 3.0, do: 'text', args: ['bot', 'Je garde l’as'] },
+      { at: 3.4, do: 'roll', args: [[1, 1, 6], [true, false, false], 142] },
+      { at: 6.0, do: 'text', args: ['bot', 'Deux as. Dernier lancer…'] },
+      { at: 6.4, do: 'roll', args: [[1, 1, 1], [true, true, false], 143, true] },
+      { at: 10.2, do: 'text', args: ['mid', 'TROIS AS !'] },
+      { at: 10.2, do: 'text', args: ['bot', ''] },
+      ...end(12.5),
+    ],
+  },
 };

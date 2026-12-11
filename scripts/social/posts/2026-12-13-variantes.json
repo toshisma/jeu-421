@@ -1,0 +1,9 @@
+{ "name": "variantes-421", "format": "portrait", "slides": [
+  { "kicker": "Le 421 chez toi", "title": "Une règle,\nplusieurs façons\nde jouer", "dice": [4, 2, 1], "body": "Le cœur du jeu ne change pas. Mais chaque table a ses habitudes." },
+  { "kicker": "Variante 1", "title": "Le 4-2-1 vaut\n8, 10 ou 11", "dice": [4, 2, 1], "body": "8 jetons dans beaucoup de règles, 10 ou 11 ailleurs." },
+  { "kicker": "Variante 2", "title": "21 ou 11\njetons", "dice": [6, 5, 4], "body": "21 jetons pour la partie classique, 11 pour une partie plus courte." },
+  { "kicker": "Variante 3", "title": "La nénette\nà 2 ou à 4", "dice": [2, 2, 1], "body": "Perdre sur 2-2-1 fait prendre au moins 2 jetons, et 4 dans certaines familles." },
+  { "kicker": "Variante 4", "title": "La charge\nen un lancer", "dice": [5, 3, 2], "body": "Un seul lancer chacun pour distribuer vite les jetons, ou des relances comme pendant la décharge." },
+  { "kicker": "Variante 5", "title": "Le premier fixe\nles lancers", "dice": [6, 1, 1], "body": "S'il s'arrête après 1 lancer, les autres n'en ont qu'un. Certaines tables l'oublient !" },
+  { "kicker": "À toi", "title": "Choisis\ntes règles", "body": "Toutes ces variantes se règlent sur 421online.com. Jeu gratuit, sans argent." }
+] }

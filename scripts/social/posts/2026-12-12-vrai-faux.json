@@ -1,0 +1,10 @@
+{ "name": "vrai-ou-faux", "format": "portrait", "slides": [
+  { "kicker": "Quiz du 421", "title": "Vrai ou faux ?", "dice": [3, 2, 1], "body": "5 affirmations sur le 421. Note tes réponses, la solution est à la fin." },
+  { "kicker": "Question 1", "title": "3-2-1\nbat 6-6-5", "dice": [3, 2, 1], "body": "La plus petite suite contre une grosse paire de 6." },
+  { "kicker": "Question 2", "title": "6-6-6\nbat 6-1-1", "dice": [6, 6, 6], "body": "Le plus gros brelan contre deux as et un 6." },
+  { "kicker": "Question 3", "title": "2-2-2\nbat 2-1-1", "dice": [2, 2, 2], "body": "Un brelan contre la plus petite main à deux as." },
+  { "kicker": "Question 4", "title": "Le 4-2-1 sort\n1 lancer sur 36", "dice": [4, 2, 1], "body": "En un seul lancer des 3 dés." },
+  { "kicker": "Question 5", "title": "On peut lancer\n4 fois par tour", "dice": [5, 5, 3], "body": "Si on n'est pas content de ses dés." },
+  { "kicker": "Les réponses", "title": "Alors, combien\nde bonnes ?", "body": "1. Vrai  ·  2. Faux (6-1-1 gagne)\n3. Faux (2-1-1 gagne)  ·  4. Vrai\n5. Faux : 3 lancers au plus." },
+  { "kicker": "À toi", "title": "Joue au 421", "body": "Jeu de dés gratuit, sans argent, entre amis, en famille ou contre l'ordinateur." }
+] }
