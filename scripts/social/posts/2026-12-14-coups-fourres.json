@@ -1,0 +1,9 @@
+{ "name": "coups-fourres-regles", "format": "portrait", "slides": [
+  { "kicker": "Le 421 aux cartes", "title": "Coups Fourrés", "dice": [4, 2, 1], "body": "Les dés et les combinaisons du 421, plus un deck de 20 cartes. Les règles en 5 diapos." },
+  { "kicker": "Le but", "title": "Vider\nses jetons", "dice": [6, 1, 1], "body": "Chacun commence avec 11 jetons (9 à 3 ou 4 joueurs). Le premier qui n'en a plus gagne la partie." },
+  { "kicker": "Une manche", "title": "3 lancers\nau plus", "dice": [5, 5, 3], "body": "Le meneur lance jusqu'à 3 fois et fixe le nombre de lancers de l'autre. Le gagnant donne au perdant autant de jetons que vaut sa main." },
+  { "kicker": "Les cartes", "title": "5 types\nde cartes", "body": "Coup : pendant ton tour.\nPiège : posé face cachée.\nRiposte : en réponse à l'adversaire.\nDernier mot : juste avant les comptes.\nHabitué : reste 3 manches." },
+  { "kicker": "Exemple de piège", "title": "Faux 4-2-1", "dice": [4, 2, 1], "body": "Posé face cachée, il se déclenche tout seul : le 4-2-1 adverse ne vaut plus que 2 jetons au lieu de 8." },
+  { "kicker": "Ton deck", "title": "Tes cartes,\ntes combos", "dice": [3, 2, 1], "body": "Collectionne les cartes, construis ton deck de 20 et trouve tes enchaînements." },
+  { "kicker": "À toi", "title": "Joue à\nCoups Fourrés", "body": "Jeu gratuit, sans argent, entre amis ou contre l'ordinateur." }
+] }

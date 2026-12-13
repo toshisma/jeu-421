@@ -1,0 +1,9 @@
+{ "name": "quiz-qui-gagne", "format": "portrait", "slides": [
+  { "kicker": "Quiz du 421", "title": "Qui gagne\nle duel ?", "dice": [5, 1, 1], "body": "4 nouveaux duels. Note tes réponses, la solution est à la fin." },
+  { "kicker": "Duel 1", "title": "5-5-5\nou 5-1-1 ?", "dice": [5, 5, 5], "body": "Un brelan de 5 contre deux as et un 5." },
+  { "kicker": "Duel 2", "title": "3-3-3\nou 2-1-1 ?", "dice": [3, 3, 3], "body": "Un petit brelan contre deux as." },
+  { "kicker": "Duel 3", "title": "6-6-5\nou 4-3-2 ?", "dice": [6, 6, 5], "body": "Deux gros 6 contre une petite suite." },
+  { "kicker": "Duel 4", "title": "2-2-1\nou 3-2-2 ?", "dice": [2, 2, 1], "body": "Ils se ressemblent beaucoup… mais un seul est la nénette." },
+  { "kicker": "Les réponses", "title": "Alors, combien\nde bonnes ?", "body": "1. 5-1-1  ·  2. 3-3-3\n3. 4-3-2  ·  4. 3-2-2\nLa nénette 2-2-1 perd contre toutes les mains." },
+  { "kicker": "À toi", "title": "Joue au 421", "body": "Jeu de dés gratuit, sans argent, entre amis, en famille ou contre l'ordinateur." }
+] }

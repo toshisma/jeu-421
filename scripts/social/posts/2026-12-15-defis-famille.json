@@ -1,0 +1,9 @@
+{ "name": "defis-en-famille", "format": "portrait", "slides": [
+  { "kicker": "3 dés, c'est tout", "title": "5 défis\nen famille", "dice": [5, 4, 3], "body": "Des mini-jeux avec les règles du 421. Lequel tu lances ce soir ?" },
+  { "kicker": "Défi 1", "title": "Un seul\nlancer", "dice": [6, 1, 1], "body": "Chacun lance une fois, sans rien garder. La plus forte main du 421 gagne la manche." },
+  { "kicker": "Défi 2", "title": "La chasse\nà la suite", "dice": [6, 5, 4], "body": "3 lancers pour faire une suite. Tu gardes les dés que tu veux entre deux lancers." },
+  { "kicker": "Défi 3", "title": "Le brelan\nen 3 lancers", "dice": [5, 5, 5], "body": "Trois dés pareils en 3 lancers au plus. Qui y arrive le plus souvent sur 5 essais ?" },
+  { "kicker": "Défi 4", "title": "Zéro\nnénette", "dice": [2, 2, 1], "body": "Chacun lance à son tour. Celui qui sort 2-2-1 a un gage rigolo choisi par les autres." },
+  { "kicker": "Défi 5", "title": "Le 4-2-1\nle plus rapide", "dice": [4, 2, 1], "body": "Tour après tour, qui sort le 4-2-1 en premier ? Le plus jeune commence." },
+  { "kicker": "À toi", "title": "Joue au 421", "body": "Jeu de dés gratuit, sans argent, entre amis, en famille ou contre l'ordinateur." }
+] }
