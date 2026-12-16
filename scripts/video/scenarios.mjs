@@ -225,4 +225,30 @@ export const SCENARIOS = {
       ...end(11.0),
     ],
   },
+  's2026-12-17-1': {
+    duration: 14,
+    timeline: [
+      { at: 0, do: 'text', args: ['top', 'La plus petite suite.<br>Ça vaut quoi ?'] },
+      { at: 0.4, do: 'roll', args: [[3, 6, 1], [false, false, false], 181] },
+      { at: 3.0, do: 'text', args: ['bot', 'Je garde le 3 et l’as…'] },
+      { at: 3.4, do: 'roll', args: [[3, 2, 1], [true, false, true], 182] },
+      { at: 6.4, do: 'text', args: ['bot', ''] },
+      { at: 6.4, do: 'text', args: ['mid', 'Suite 3-2-1'] },
+      { at: 8.0, do: 'text', args: ['top', 'Elle bat 6-6-5<br>et 6-5-3 !'] },
+      ...end(11.0),
+    ],
+  },
+  's2026-12-18-1': {
+    duration: 14,
+    timeline: [
+      { at: 0, do: 'text', args: ['top', 'Trois 6.<br>La meilleure main ?'] },
+      { at: 0.4, do: 'roll', args: [[6, 3, 6], [false, false, false], 191] },
+      { at: 3.0, do: 'text', args: ['bot', 'Je garde les deux 6…'] },
+      { at: 3.4, do: 'roll', args: [[6, 6, 6], [true, false, true], 192] },
+      { at: 6.4, do: 'text', args: ['bot', ''] },
+      { at: 6.4, do: 'text', args: ['mid', 'BRELAN DE 6 !'] },
+      { at: 8.0, do: 'text', args: ['top', 'Pas la meilleure :<br>4-2-1, 1-1-1 et 6-1-1<br>font mieux'] },
+      ...end(11.0),
+    ],
+  },
 };

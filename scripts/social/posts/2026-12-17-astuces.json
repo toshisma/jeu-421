@@ -1,0 +1,9 @@
+{ "name": "astuces-421", "format": "portrait", "slides": [
+  { "kicker": "Stratégie", "title": "5 astuces\npour mieux jouer", "dice": [4, 2, 1], "body": "Des réflexes simples pour garder les bons dés au bon moment." },
+  { "kicker": "Astuce 1", "title": "Un 4 et un 2 ?\nGarde-les", "dice": [4, 2, 5], "body": "Il ne manque que l'as pour le 4-2-1 : il sort 1 lancer sur 6." },
+  { "kicker": "Astuce 2", "title": "Deux as,\nc'est déjà gagné", "dice": [1, 1, 3], "body": "Garde-les : quel que soit le 3e dé, tu as une main « deux as » ou trois as." },
+  { "kicker": "Astuce 3", "title": "Une suite\nà compléter", "dice": [5, 4, 2], "body": "Avec 5 et 4 gardés, le 3 ou le 6 complète la suite : 1 lancer sur 3." },
+  { "kicker": "Astuce 4", "title": "Premier ?\nArrête-toi tôt", "dice": [6, 1, 1], "body": "Une belle main au 1er lancer ? Arrête-toi : les autres n'auront droit qu'à un seul lancer." },
+  { "kicker": "Astuce 5", "title": "Regarde la main\nà battre", "dice": [3, 2, 1], "body": "Une suite bat déjà 6-6-5. Inutile de relancer si tu passes devant." },
+  { "kicker": "À toi", "title": "Joue au 421", "body": "Jeu de dés gratuit, sans argent, entre amis, en famille ou contre l'ordinateur." }
+] }

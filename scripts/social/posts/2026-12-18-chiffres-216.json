@@ -1,0 +1,9 @@
+{ "name": "chiffres-216", "format": "portrait", "slides": [
+  { "kicker": "Le 421 en chiffres", "title": "216 lancers\nd'un seul coup", "dice": [6, 3, 5], "body": "3 dés donnent 216 lancers différents. Voici ce qu'on y trouve." },
+  { "kicker": "Le roi", "title": "4-2-1 :\n6 sur 216", "dice": [4, 2, 1], "body": "Soit 1 lancer sur 36 du premier coup." },
+  { "kicker": "Le plus rare", "title": "Trois as :\n1 sur 216", "dice": [1, 1, 1], "body": "Un seul lancer possible. Même chose pour chaque brelan." },
+  { "kicker": "Deux as", "title": "6-1-1 :\n3 sur 216", "dice": [6, 1, 1], "body": "Les mains « deux as et un autre dé » : 15 lancers sur 216 en tout." },
+  { "kicker": "Les suites", "title": "24 sur 216", "dice": [6, 5, 4], "body": "4 suites (6-5-4, 5-4-3, 4-3-2, 3-2-1) : 1 lancer sur 9." },
+  { "kicker": "La nénette", "title": "2-2-1 :\n3 sur 216", "dice": [2, 2, 1], "body": "Soit 1 lancer sur 72. Rare… et pourtant toujours trop souvent !" },
+  { "kicker": "À toi", "title": "Joue au 421", "body": "Jeu de dés gratuit, sans argent, entre amis, en famille ou contre l'ordinateur." }
+] }
