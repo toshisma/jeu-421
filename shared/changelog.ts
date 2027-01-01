@@ -7,6 +7,10 @@
 export interface ChangelogEntry { version: string; date: string; title: string; items: string[] }
 
 export const CHANGELOG: ChangelogEntry[] = [
+  { version: '0.72', date: '2027-01-01T08:49:00+01:00', title: 'Les dés restent visibles', items: [
+    'Le Courtisan : les messages de la table s’affichent en haut de l’écran, plus jamais par-dessus les dés.',
+    'Pendant une partie, plus de bulles (ami connecté, jackpot) par-dessus le jeu.',
+  ] },
   { version: '0.71', date: '2026-12-08T04:00:00+01:00', title: 'Votre table reste ouverte', items: [
     'Table en ligne : vous pouvez maintenant aller ailleurs sur le site (boutique, collection, autre jeu…) pendant que vous attendez des joueurs. Votre table reste ouverte et visible dans les tables ouvertes.',
     'Une pastille « Votre table est ouverte » vous suit partout : elle montre le nombre de joueurs, sonne quand quelqu’un s’assoit, et « Revenir » vous ramène à la table. La croix ferme la table.',

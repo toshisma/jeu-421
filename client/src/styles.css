@@ -4077,8 +4077,8 @@ b .cf-term { font-weight: inherit; }
 .dm-game ~ .chat-fab { bottom: calc(var(--dm-bottom, 84px) + 10px); }
 .dm-game ~ .chat-peek { bottom: calc(var(--dm-bottom, 84px) + 16px); }
 .dm-game ~ .chat-panel { bottom: calc(var(--dm-bottom, 84px) + 64px); }
-.dm-game ~ .notices { bottom: calc(var(--dm-bottom, 140px) + 70px); }
-.dm-game ~ .notices .notice { max-width: min(300px, calc(100vw - 32px)); font-size: 13.5px; padding: 6px 12px; }
+.dm-game ~ .notices { bottom: auto; top: calc(6px + var(--sat, env(safe-area-inset-top))); z-index: 40; }
+.dm-game ~ .notices .notice { max-width: min(320px, calc(100vw - 32px)); font-size: 13px; padding: 5px 12px; background: rgba(22, 27, 30, 0.88); }
 
 .dm-end.many h2 { font-size: 32px; margin-bottom: 8px; }
 .dm-end.many .dm-rank { gap: 4px; }

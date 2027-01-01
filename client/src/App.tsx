@@ -601,8 +601,9 @@ export function App() {
       {/* Zone des écrans : tout ce qui s'y affiche (y compris les fenêtres) reste au-dessus de la barre. */}
       <div className="app-view">
         <Suspense fallback={<div className="screen-loading" role="status" aria-label={tr('app.chargement')}><span className="spinner" aria-hidden /></div>}>{view}</Suspense>
-        {!STANDALONE && <FriendOnlineToast pa={pa} />}
-        {!STANDALONE && <JackpotToast />}
+        {/* Pendant une partie, pas de bulles par-dessus les dés. */}
+        {!STANDALONE && !inGame && <FriendOnlineToast pa={pa} />}
+        {!STANDALONE && !inGame && <JackpotToast />}
         {!STANDALONE && screen.name !== 'online' && <ParkedTablePill quiet={inGame} onReturn={go(() => setScreen({ name: 'online', mode: { kind: 'parked' } }))} />}
         {!STANDALONE && !atTable && <LangHint />}
         {!STANDALONE && !atTable && screen.name !== 'cf' && <CfChallengeBanner pa={pa} onOpen={go(() => setScreen({ name: 'cf' }))} />}

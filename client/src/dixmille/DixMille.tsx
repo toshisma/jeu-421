@@ -889,10 +889,11 @@ function DmOnlineGame({ session, pa, settings, onSettings, appearance, onExit, o
 function DmNotices({ session }: { session: DmSession }) {
   useDm(session);
   const [now, setNow] = useState(Date.now());
-  const live = session.notices.filter((x) => now - x.at < 5000);
+  // Messages courts en haut de l'écran : jamais par-dessus les dés.
+  const live = session.notices.filter((x) => now - x.at < 3000);
   useEffect(() => { if (!live.length) return; const t = setInterval(() => setNow(Date.now()), 500); return () => clearInterval(t); }, [live.length]);
   useEffect(() => { setNow(Date.now()); }, [session.notices]);
-  return <div className="notices">{live.slice(-2).map((x) => <div key={x.id} className={`notice ${x.kind}`}>{trServer(x.text)}</div>)}</div>;
+  return <div className="notices">{live.slice(-1).map((x) => <div key={x.id} className={`notice ${x.kind}`}>{trServer(x.text)}</div>)}</div>;
 }
 
 // ---------------------------------------------------------------------------------------------
